@@ -1,0 +1,130 @@
+{
+  "kernel": "jp-lightpath-coverage",
+  "round": 4,
+  "eval_rule": "sha1(instance_id) odd",
+  "min_runs_target": 5000,
+  "openhands": {
+    "framework": "openhands",
+    "n_runs": 5000,
+    "sandbox_calls": 297060,
+    "bash_calls": 162445,
+    "editor_calls": 134615,
+    "light_all_micro": 0.515663502322763,
+    "light_bash_micro": 0.17800486318446243,
+    "light_editor_micro": 0.9231289232254949,
+    "light_all_per_run": {
+      "mean": 0.5069919284971918,
+      "ci95": [
+        0.5044888182789528,
+        0.5095385166278038
+      ],
+      "n": 5000
+    },
+    "light_bash_per_run": {
+      "mean": 0.17342360663880482,
+      "ci95": [
+        0.17089171255967908,
+        0.17615084496317324
+      ],
+      "n": 5000
+    },
+    "light_editor_per_run": {
+      "mean": 0.9158459236603043,
+      "ci95": [
+        0.914357227898147,
+        0.9173261921178373
+      ],
+      "n": 5000
+    },
+    "coverage_all_tools": 0.515663502322763,
+    "coverage_bash": 0.17800486318446243,
+    "coverage_editor": 0.9231289232254949
+  },
+  "swe_agent": {
+    "framework": "swe-agent",
+    "n_runs": 5000,
+    "sandbox_calls": 118935,
+    "bash_calls": 37368,
+    "editor_calls": 81567,
+    "light_all_micro": 0.675722033043259,
+    "light_bash_micro": 0.10195889531149646,
+    "light_editor_micro": 0.9385781014380816,
+    "light_all_per_run": {
+      "mean": 0.7137216862288998,
+      "ci95": [
+        0.7087479092195403,
+        0.7187776344793242
+      ],
+      "n": 5000
+    },
+    "light_bash_per_run": {
+      "mean": 0.08405351572749059,
+      "ci95": [
+        0.07748566910195069,
+        0.0905967512606171
+      ],
+      "n": 4325
+    },
+    "light_editor_per_run": {
+      "mean": 0.9409259293652439,
+      "ci95": [
+        0.9379658911665557,
+        0.9439235521399093
+      ],
+      "n": 4986
+    },
+    "coverage_all_tools": 0.675722033043259,
+    "coverage_bash": 0.10195889531149646,
+    "coverage_editor": 0.9385781014380816
+  },
+  "pooled": {
+    "framework": "pooled",
+    "n_runs": 10000,
+    "sandbox_calls": 415995,
+    "bash_calls": 199813,
+    "editor_calls": 216182,
+    "light_all_micro": 0.5614250171276097,
+    "light_bash_micro": 0.16378313723331314,
+    "light_editor_micro": 0.9289580076047035,
+    "light_all_per_run": {
+      "mean": 0.6103568073630458,
+      "ci95": [
+        0.6067561591287148,
+        0.6137541669405384
+      ],
+      "n": 10000
+    },
+    "light_bash_per_run": {
+      "mean": 0.13197313551908,
+      "ci95": [
+        0.12864869565979115,
+        0.135387112586373
+      ],
+      "n": 9325
+    },
+    "light_editor_per_run": {
+      "mean": 0.9283683458959171,
+      "ci95": [
+        0.9266390254680668,
+        0.9299713153432441
+      ],
+      "n": 9986
+    },
+    "coverage_all_tools": 0.5614250171276097,
+    "coverage_bash": 0.16378313723331314,
+    "coverage_editor": 0.9289580076047035
+  },
+  "coverage_all_tools": 0.5614250171276097,
+  "coverage_bash": 0.16378313723331314,
+  "coverage_editor": 0.9289580076047035,
+  "eligible_all_tools": 233550,
+  "all_tool_calls": 415995,
+  "bash_calls": 199813,
+  "editor_calls": 216182,
+  "notes": {
+    "editor_oh_dir_view": "not counted as light (format unproven)",
+    "editor_swe": "v0.7.0 open/goto/scroll/create/search_* counted when proven; find_file and edit-on-.py fail closed",
+    "ls_long": "rejected fail-closed",
+    "bootstrap": "B=2000 over runs, 95% CI"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "round": 6,
+  "eval_rule": "sha1(instance_id) odd",
+  "audited_denominator": 415995,
+  "all_tool_calls": 415995,
+  "bash_calls": 199813,
+  "editor_calls": 216182,
+  "eligible_all_tools": 32726,
+  "coverage_all_tools": 0.07866921477421604,
+  "coverage_bash": 0.16378313723331314,
+  "coverage_editor": 0.0,
+  "proven_editor_categories": {
+    "openhands": {},
+    "swe-agent": {}
+  },
+  "shell_proven": {
+    "bash_cofs_r4": {
+      "eligible": 43424,
+      "exact_match": 43424,
+      "exact_match_rate": 1.0,
+      "source": "results/lightpath_diff_r4/summary.json"
+    }
+  },
+  "editor_proven_any": false,
+  "fidelity_sources": {
+    "openhands": "results/editor_fidelity_r6/fresh_oh.json",
+    "swe-agent": "results/editor_fidelity_r6/fresh_swe.json"
+  },
+  "openhands": {
+    "framework": "oh",
+    "n_runs": 5000,
+    "sandbox_calls": 297060,
+    "bash_calls": 162445,
+    "editor_calls": 134615,
+    "light_all_micro": 0.09734060459166498,
+    "light_bash_micro": 0.17800486318446243,
+    "light_editor_micro": 0.0,
+    "light_all_per_run": {
+      "mean": 0.09469274996171136,
+      "ci95": [
+        0.09327705080891516,
+        0.09614970233342397
+      ],
+      "n": 5000
+    },
+    "light_bash_per_run": {
+      "mean": 0.17342360663880482,
+      "ci95": [
+        0.17085724308649844,
+        0.17598647402355466
+      ],
+      "n": 5000
+    },
+    "light_editor_per_run": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 5000
+    },
+    "coverage_all_tools": 0.09734060459166498,
+    "coverage_bash": 0.17800486318446243,
+    "coverage_editor": 0.0
+  },
+  "swe_agent": {
+    "framework": "swe",
+    "n_runs": 5000,
+    "sandbox_calls": 118935,
+    "bash_calls": 37368,
+    "editor_calls": 81567,
+    "light_all_micro": 0.0320343044520116,
+    "light_bash_micro": 0.10195889531149646,
+    "light_editor_micro": 0.0,
+    "light_all_per_run": {
+      "mean": 0.02446610337561124,
+      "ci95": [
+        0.022287100318398142,
+        0.026500765321435325
+      ],
+      "n": 5000
+    },
+    "light_bash_per_run": {
+      "mean": 0.08405351572749059,
+      "ci95": [
+        0.07741602945187011,
+        0.09043947137087335
+      ],
+      "n": 4325
+    },
+    "light_editor_per_run": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 4986
+    },
+    "coverage_all_tools": 0.0320343044520116,
+    "coverage_bash": 0.10195889531149646,
+    "coverage_editor": 0.0
+  },
+  "pooled": {
+    "framework": "pooled",
+    "n_runs": 10000,
+    "sandbox_calls": 415995,
+    "bash_calls": 199813,
+    "editor_calls": 216182,
+    "light_all_micro": 0.07866921477421604,
+    "light_bash_micro": 0.16378313723331314,
+    "light_editor_micro": 0.0,
+    "light_all_per_run": {
+      "mean": 0.059579426668661305,
+      "ci95": [
+        0.058088127298801875,
+        0.0610758660712243
+      ],
+      "n": 10000
+    },
+    "light_bash_per_run": {
+      "mean": 0.13197313551908,
+      "ci95": [
+        0.12868282700183906,
+        0.1353823342035631
+      ],
+      "n": 9325
+    },
+    "light_editor_per_run": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 9986
+    },
+    "coverage_all_tools": 0.07866921477421604,
+    "coverage_bash": 0.16378313723331314,
+    "coverage_editor": 0.0
+  },
+  "notes": {
+    "rule": "Light only if op type has zero mismatches on FRESH fidelity (\u226510000/fw) or is in bash CoFS 100% exact set.",
+    "bootstrap": "B=2000 over runs, 95% CI"
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "baselines": {
+    "history_all": {
+      "calls": 4039,
+      "ci95": [
+        0.035785,
+        0.047859
+      ],
+      "correct_exact": 0.9877300613496932,
+      "correct_norm": 0.9877300613496932,
+      "hit_rate": 0.040356523892052486,
+      "hits": 163,
+      "label": "history_all"
+    },
+    "history_ro": {
+      "calls": 4039,
+      "ci95": [
+        0.052289,
+        0.069378
+      ],
+      "correct_exact": 0.9915254237288136,
+      "correct_norm": 0.9915254237288136,
+      "hit_rate": 0.05843030453082446,
+      "hits": 236,
+      "label": "history_ro"
+    }
+  },
+  "by_call_type": {
+    "bash_git": {
+      "calls": 10,
+      "hist_correct_norm": 0.0,
+      "hist_hit_rate": 0.0,
+      "hist_ro_correct_norm": 0.0,
+      "hist_ro_hit_rate": 0.0,
+      "obs_correct_norm": 0.0,
+      "obs_hit_rate": 0.0,
+      "seconds_hit_rate": 0.0
+    },
+    "bash_install": {
+      "calls": 3,
+      "hist_correct_norm": 0.0,
+      "hist_hit_rate": 0.0,
+      "hist_ro_correct_norm": 0.0,
+      "hist_ro_hit_rate": 0.0,
+      "obs_correct_norm": 1.0,
+      "obs_hit_rate": 0.3333333333333333,
+      "seconds_hit_rate": 0.3401421848402924
+    },
+    "bash_other": {
+      "calls": 732,
+      "hist_correct_norm": 1.0,
+      "hist_hit_rate": 0.00273224043715847,
+      "hist_ro_correct_norm": 1.0,
+      "hist_ro_hit_rate": 0.006830601092896175,
+      "obs_correct_norm": 0.9834710743801653,
+      "obs_hit_rate": 0.16530054644808742,
+      "seconds_hit_rate": 0.2368018624609133
+    },
+    "bash_python": {
+      "calls": 151,
+      "hist_correct_norm": 1.0,
+      "hist_hit_rate": 0.033112582781456956,
+      "hist_ro_correct_norm": 1.0,
+      "hist_ro_hit_rate": 0.08609271523178808,
+      "obs_correct_norm": 1.0,
+      "obs_hit_rate": 0.15894039735099338,
+      "seconds_hit_rate": 0.14287492221530795
+    },
+    "bash_ro": {
+      "calls": 745,
+      "hist_correct_norm": 1.0,
+      "hist_hit_rate": 0.025503355704697986,
+      "hist_ro_correct_norm": 1.0,
+      "hist_ro_hit_rate": 0.036241610738255034,
+      "obs_correct_norm": 0.9435483870967742,
+      "obs_hit_rate": 0.16644295302013423,
+      "seconds_hit_rate": 0.14448375975322061
+    },
+    "bash_test": {
+      "calls": 526,
+      "hist_correct_norm": 1.0,
+      "hist_hit_rate": 0.022813688212927757,
+      "hist_ro_correct_norm": 1.0,
+      "hist_ro_hit_rate": 0.06653992395437262,
+      "obs_correct_norm": 1.0,
+      "obs_hit_rate": 0.4296577946768061,
+      "seconds_hit_rate": 0.24719541051699867
+    },
+    "editor_edit": {
+      "calls": 671,
+      "hist_correct_norm": 0.0,
+      "hist_hit_rate": 0.0,
+      "hist_ro_correct_norm": 0.0,
+      "hist_ro_hit_rate": 0.0,
+      "obs_correct_norm": 1.0,
+      "obs_hit_rate": 0.0029806259314456036,
+      "seconds_hit_rate": 0.0
+    },
+    "editor_view": {
+      "calls": 1201,
+      "hist_correct_norm": 0.984,
+      "hist_hit_rate": 0.10407993338884262,
+      "hist_ro_correct_norm": 0.9871794871794872,
+      "hist_ro_hit_rate": 0.1298917568692756,
+      "obs_correct_norm": 1.0,
+      "obs_hit_rate": 0.42298084929225643,
+      "seconds_hit_rate": 0.4095238095238095
+    }
+  },
+  "by_scope": {
+    "all": {
+      "calls": 4039,
+      "ci95": [
+        0.228947,
+        0.284102
+      ],
+      "correct_exact": 0.9880715705765407,
+      "correct_norm": 0.9910536779324056,
+      "correct_strict_mtime": 0.9860834990059643,
+      "correct_writes": 0.9980119284294234,
+      "hit_rate": 0.24907155236444664,
+      "hits": 1006
+    },
+    "repo": {
+      "calls": 4039,
+      "ci95": [
+        0.015538,
+        0.039146
+      ],
+      "correct_exact": 0.9306930693069307,
+      "correct_norm": 0.9306930693069307,
+      "correct_strict_mtime": 0.9306930693069307,
+      "correct_writes": 1.0,
+      "hit_rate": 0.02500618965090369,
+      "hits": 101
+    },
+    "run": {
+      "calls": 4039,
+      "ci95": [
+        0.038374,
+        0.056137
+      ],
+      "correct_exact": 0.9738219895287958,
+      "correct_norm": 0.9895287958115183,
+      "correct_strict_mtime": 0.9738219895287958,
+      "correct_writes": 0.9947643979057592,
+      "hit_rate": 0.047288932904184205,
+      "hits": 191
+    },
+    "task": {
+      "calls": 4039,
+      "ci95": [
+        0.161828,
+        0.205909
+      ],
+      "correct_exact": 1.0,
+      "correct_norm": 1.0,
+      "correct_strict_mtime": 0.9971988795518207,
+      "correct_writes": 0.9985994397759104,
+      "hit_rate": 0.17677642980935876,
+      "hits": 714
+    }
+  },
+  "falsification": {
+    "correctness_ok": true,
+    "history_correct_norm": 0.9877300613496932,
+    "history_hit_rate": 0.040356523892052486,
+    "need_ratio_ge_1_5": 1.5,
+    "norm95_ok": true,
+    "obs_correct_norm": 0.9910536779324056,
+    "obs_hit_rate": 0.24907155236444664,
+    "ratio": 6.171779141104294,
+    "ratio_ok": true,
+    "reasons": []
+  },
+  "incorrect_obs_hits": [
+    {
+      "ci": 23,
+      "cmd": "cd /workspace/repo && git log --oneline -10",
+      "ok_w": true,
+      "ok_x": false,
+      "run": 2,
+      "scope": "repo",
+      "strict": false,
+      "task": "anchore__anchore-cli-101"
+    },
+    {
+      "ci": 16,
+      "cmd": "cd /workspace/repo && git log --oneline -10",
+      "ok_w": true,
+      "ok_x": false,
+      "run": 0,
+      "scope": "repo",
+      "strict": false,
+      "task": "anchore__anchore-cli-107"
+    },
+    {
+      "ci": 8,
+      "cmd": "cd /workspace/repo && grep -r \"delete\" --include=\"*.py\" anchorecli/ | grep -i image",
+      "ok_w": true,
+      "ok_x": false,
+      "run": 1,
+      "scope": "repo",
+      "strict": true,
+      "task": "anchore__anchore-cli-107"
+    },
+    {
+      "ci": 58,
+      "cmd": "cd /workspace/repo && python reproduce_issue.py",
+      "ok_w": true,
+      "ok_x": false,
+      "run": 0,
+      "scope": "run",
+      "strict": true,
+      "task": "Sceptre__sceptre-1249"
+    },
+    {
+      "ci": 64,
+      "cmd": "cd /workspace/repo && python debug_issue.py",
+      "ok_w": true,
+      "ok_x": false,
+      "run": 0,
+      "scope": "run",
+      "strict": true,
+      "task": "Sceptre__sceptre-1249"
+    },
+    {
+      "ci": 4,
+      "cmd": "cd /workspace/repo && find tests -name \"*.py\" | head -10",
+      "ok_w": true,
+      "ok_x": false,
+      "run": 1,
+      "scope": "repo",
+      "strict": true,
+      "task": "Sceptre__sceptre-1249"
+    },
+    {
+      "ci": 4,
+      "cmd": "cd /workspace/repo && ls tests/",
+      "ok_w": true,
+      "ok_x": false,
+      "run": 0,
+      "scope": "repo",
+      "strict": true,
+      "task": "Sceptre__sceptre-1357"
+    },
+    {
+      "ci": 6,
+      "cmd": "cd /workspace/repo && find tests -name \"*.py\" | head -10",
+      "ok_w": true,
+      "ok_x": false,
+      "run": 1,
+      "scope": "repo",
+      "strict": true,
+      "task": "Materials-Consortia__optimade-python-tools-582"
+    },
+    {
+      "ci": 5,
+      "cmd": "cd /workspace/repo && ls tests/",
+      "ok_w": true,
+      "ok_x": false,
+      "run": 0,
+      "scope": "repo",
+      "strict": true,
+      "task": "miurahr__aqtinstall-510"
+    }
+  ],
+  "lede": "On 6 repositories / 18 tasks / 72 runs (4039 cacheable sandbox calls), observational (read-set-validated) memoization hit 24.9% of calls (95% CI 22.9\u201328.4% over tasks) versus 4.0% for TVCache-style history keys (ratio 6.17\u00d7); by scope, same-run 4.7%, same-task 17.7%, cross-task 2.5%. Observational hits were 99.1% correct under the output normalizer (98.8% exact, 99.8% write-effects). Seconds-weighted observational hit rate was 22.7%. Pre-registered falsification: PASS.",
+  "n_cacheable": 4039,
+  "n_incorrect_obs": 9,
+  "n_repos": 6,
+  "n_runs": 72,
+  "n_tasks": 18,
+  "ratio_obs_over_history": 6.171779141104294,
+  "seconds_hit_rate": 0.22709322582467006,
+  "validation_cost": {
+    "max": 0.8206,
+    "mean": 0.025825,
+    "n": 4039,
+    "p50": 0.0,
+    "p90": 0.0392,
+    "p99": 0.4734
+  },
+  "verdict": "PASS"
+}

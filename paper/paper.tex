@@ -1,0 +1,279 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in,columnsep=0.25in]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.95]
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,leftmargin=1.2em}
+\input{numbers.tex}
+
+\title{\Large\bfseries Where the Money Goes in Coding Agents:\\
+A Cost Ledger and Seven Pre-registered Falsifications of Sandbox Optimizations}
+\author{Arjun Shah\\{\small\url{https://github.com/arjunkshah12345-hash/agent-infra-bottleneck}}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A wave of systems work targets the \emph{sandbox} that coding agents run in: faster cold starts, memory snapshots, copy-on-write forks, tool-output caches, and VM-less execution paths.
+We ask how much such work can possibly save.
+We build a per-run cost ledger over \RunsOH{} OpenHands and \RunsSWE{} SWE-agent trajectories from public SWE-rebench data, splitting every run into LLM input, LLM output, sandbox compute, environment setup, and \emph{idle} sandbox time while the model thinks.
+By Amdahl's law the infrastructure share of cost is the exact ceiling on what any sandbox optimization can save.
+At frontier prices that ceiling is small: \InfraOHFrontierNoCacheEtwob{} (OpenHands) and \InfraSWEFrontierNoCacheEtwob{} (SWE-agent) of run cost at always-on list prices, and the model accounts for \LlmTimeOH{} and \LlmTimeSWE{} of wall-clock time.
+With a cheap model and prompt caching the ceiling rises to \InfraOHCheapCachedEtwob{} and \InfraSWECheapCachedEtwob{}, so sandbox cost is about to matter.
+But \IdleFracInfraOH{} and \IdleFracInfraSWE{} of that cost is the sandbox sitting idle during model think time, and one well-known mechanism, pausing on idle, cuts the infrastructure share \PauseCutOH$\times$ and \PauseCutSWE$\times$.
+We then report seven pre-registered attempts to beat pause-on-idle with something cleverer (cross-run environment reuse, browser page sharing, RL bubble filling, a VM-less execution path, cross-agent work reuse, regression-test selection, and process-memory restoration).
+None cleared its pre-registered bar; one was inconclusive.
+We release the ledger, the code, every pre-registration, and the audit trail, including an audit that cut one of our own headline claims from 92.9\% to 56.14\%.
+\end{abstract}
+
+\section{Introduction}
+Agent sandboxes are now a product category.
+Providers compete on create latency, snapshot and fork speed, and density, and a growing research literature proposes tool-output caches~\cite{tvcache,bunshin}, sandbox multiplexing~\cite{tidesand,tenon}, file-level checkpoints~\cite{crab,deltabox}, memory deduplication~\cite{agentzip}, and speculative execution~\cite{specbox,aospec}.
+Each paper reports a local speedup.
+Few ask what fraction of an agent's total cost or latency the sandbox represents, which bounds what any of them can deliver end to end.
+
+This paper answers that question for software-engineering agents, the largest public source of agent trajectories, and then tests whether the remaining headroom can be captured.
+We make four contributions.
+
+\begin{enumerate}
+\item \textbf{A cost ledger} (\S\ref{sec:ledger}) over 16{,}000 public runs, priced under four LLM schedules and three sandbox schedules, with the exact Amdahl ceiling on sandbox savings for each.
+\item \textbf{An idle-time decomposition} (\S\ref{sec:idle}) showing that in the cheap-token regime, where infrastructure is material, it is dominated by the sandbox being held while the model generates. Pause-on-idle removes most of it.
+\item \textbf{Seven pre-registered falsifications} (\S\ref{sec:fals}) of optimizations that aim past pause-on-idle. Each had a numeric gate written before results were seen; each result, cause, and data file is public.
+\item \textbf{A price prediction} (\S\ref{sec:predict}): the blended token price at which infrastructure would reach 30\% of agent cost, and which part of it would matter.
+\end{enumerate}
+
+Our headline is not that infrastructure is irrelevant.
+It is that, for coding agents, infrastructure cost is almost entirely \emph{idle residency}, which is a scheduling problem with a known solution, and that the remaining non-idle residue is a few percent of run cost even under aggressive token pricing.
+
+\section{Data and method}\label{sec:method}
+\paragraph{Trajectories.}
+We stream two public corpora: \texttt{nebius/SWE-rebench-openhands-trajectories} (OpenHands~\cite{openhands}) and \texttt{nebius/SWE-agent-trajectories} (SWE-agent~\cite{sweagent}), both on SWE-rebench tasks~\cite{swerebench}.
+Across all experiments we draw on 147{,}110 runs and 6.4M tool calls.
+The ledger uses a seeded sample of \RunsOH{} runs per framework; for OpenHands we restrict to tasks with at least five runs.
+A median OpenHands run has \StepsOH{} LLM steps and re-sends \InTokOH{}M input tokens over its life; a median SWE-agent run has \StepsSWE{} steps and \InTokSWE{}M input tokens.
+
+\paragraph{Pre-registration.}
+Every falsification in \S\ref{sec:fals} was preceded by a committed pre-registration naming the metric, the baseline, and a numeric GO/NO-GO gate.
+Where a held-out split was used, the split rule is a hash of the task id (e.g.\ \texttt{sha1(instance\_id)} odd).
+Infrastructure optimizations were compared against $B^\star$, a strong baseline that pauses the VM after every tool call, not against a naive always-on sandbox.
+
+\paragraph{Adversarial audit.}
+Claims that passed a gate were re-derived by an independent agent from raw artifacts before acceptance. This caught one material error (\S\ref{sec:ic3}).
+
+\section{The cost ledger}\label{sec:ledger}
+For each run we compute five components.
+\emph{LLM input and output} are priced per token. Input tokens at step $i$ are the full re-sent context (tokenised with \texttt{tiktoken} \texttt{cl100k\_base} as a proxy), with an optional 0.1$\times$ cache-read multiplier.
+\emph{Sandbox compute} is tool execution time at vCPU-second and GiB-second list prices for a 2 vCPU / 4 GiB sandbox (E2B and Modal, December 2026).
+\emph{Environment setup} is a measured per-run setup time.
+\emph{Idle} is the time the sandbox is held while the model generates, estimated as 1\,s time-to-first-token plus output tokens at 60\,tok/s.
+
+The infrastructure share is $s = (\text{compute}+\text{setup}+\text{idle})/\text{total}$.
+By Amdahl's law~\cite{amdahl}, if every sandbox cost went to zero, total cost would fall by exactly $s$; no sandbox optimization can do better.
+
+\begin{table}[t]
+\centering\small
+\caption{Infrastructure share of run cost (median over runs, p10--p90 in brackets), E2B always-on list prices. This is the Amdahl ceiling on savings from any sandbox optimization.}
+\label{tab:ledger}
+\begin{tabular}{@{}lll@{}}
+\toprule
+LLM schedule & OpenHands & SWE-agent \\
+\midrule
+Frontier \$3/\$15 & \InfraOHFrontierNoCacheEtwob{} & \InfraSWEFrontierNoCacheEtwob{} \\
+\quad + prompt cache & \InfraOHFrontierCachedEtwob{} & \InfraSWEFrontierCachedEtwob{} \\
+Cheap \$0.25/\$1.25 & \InfraOHCheapNoCacheEtwob{} & \InfraSWECheapNoCacheEtwob{} \\
+\quad + prompt cache & \InfraOHCheapCachedEtwob{} {\scriptsize[\InfraOHCheapCachedEtwobLo, \InfraOHCheapCachedEtwobHi]} & \InfraSWECheapCachedEtwob{} {\scriptsize[\InfraSWECheapCachedEtwobLo, \InfraSWECheapCachedEtwobHi]} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Modal list prices}}\\
+Frontier \$3/\$15 & \InfraOHFrontierNoCacheModal{} & \InfraSWEFrontierNoCacheModal{} \\
+Cheap + cache & \InfraOHCheapCachedModal{} & \InfraSWECheapCachedModal{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig1_cost_composition.pdf}
+\caption{Composition of mean run cost under four LLM schedules (E2B always-on). At frontier prices the sandbox is a sliver; with a cheap cached model it becomes visible, and almost all of it is idle time while the model thinks (red).}
+\label{fig:comp}
+\end{figure*}
+
+Table~\ref{tab:ledger} and Figure~\ref{fig:comp} give the result.
+At frontier prices without caching, the sandbox is \InfraOHFrontierNoCacheEtwob{} of an OpenHands run and \InfraSWEFrontierNoCacheEtwob{} of a SWE-agent run; a median OpenHands run costs \$\TotalOHFrontierNoCache{} of which essentially all is input tokens.
+Prompt caching and cheaper models shrink the LLM bill by one to two orders of magnitude, and the infrastructure share grows accordingly, to \InfraOHCheapCachedEtwob{} and \InfraSWECheapCachedEtwob{} with a cheap cached model.
+
+\paragraph{Latency.}
+The same holds for time (Figure~\ref{fig:lat}).
+The model accounts for \LlmTimeOH{} of a median OpenHands run's wall clock and \LlmTimeSWE{} of a SWE-agent run's; tool execution is \ToolTimeOH{} and \ToolTimeSWE{}; environment setup is \SetupTimeOH{} and \SetupTimeSWE{}.
+A sandbox that executed every tool call instantly would shorten a median OpenHands run by about one fiftieth.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4_latency.pdf}
+\caption{Wall-clock split for the median run.}
+\label{fig:lat}
+\end{figure}
+
+\section{Infrastructure cost is idle time}\label{sec:idle}
+Figure~\ref{fig:comp} shows which infrastructure component grows.
+With a cheap cached model, the sandbox being held while the model generates is \IdleFracInfraOH{} of OpenHands infrastructure cost and \IdleFracInfraSWE{} of SWE-agent's.
+Tool execution and setup are small because agent tool calls are short (seconds per run in total~\cite{firststudy}) while generation takes minutes.
+
+This suggests a simple counterfactual: keep E2B's list rates, but stop billing the sandbox while the model is thinking and pay a small fee per resume (we assume \$$10^{-5}$ per resume, roughly a 40\,ms restore on a 2 vCPU VM).
+We compute it from the ledger's per-component means, so it isolates the mechanism rather than depending on any provider's price.
+
+\begin{table}[t]
+\centering\small
+\caption{Infrastructure share of mean run cost, always-on vs.\ pause-on-idle at the same E2B rates.}
+\label{tab:pause}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+& \multicolumn{2}{c}{OpenHands} & \multicolumn{2}{c}{SWE-agent}\\
+LLM schedule & on & paused & on & paused\\
+\midrule
+Frontier & \MeanOHFrontierNoCache & \PauseOHFrontierNoCache & \MeanSWEFrontierNoCache & \PauseSWEFrontierNoCache\\
++ cache & \MeanOHFrontierCached & \PauseOHFrontierCached & \MeanSWEFrontierCached & \PauseSWEFrontierCached\\
+Cheap & \MeanOHCheapNoCache & \PauseOHCheapNoCache & \MeanSWECheapNoCache & \PauseSWECheapNoCache\\
++ cache & \MeanOHCheapCached & \PauseOHCheapCached & \MeanSWECheapCached & \PauseSWECheapCached\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:pause} shows that pause-on-idle cuts the infrastructure share \PauseCutOH$\times$ (OpenHands) and \PauseCutSWE$\times$ (SWE-agent) in the cheap cached regime. With a resume fee ten times higher the residual is \PauseTenxOH{} and \PauseTenxSWE{}.
+The residual is the ceiling for every further sandbox optimization: under the most infrastructure-heavy pricing we model it is a few percent, and at frontier prices it is below half a percent.
+Pause-on-idle is not new: Firecracker snapshot restore~\cite{firecracker,reap} and provider pause APIs make it available today.
+What the ledger adds is the measurement that it captures nearly all of the available savings.
+
+\section{Seven attempts to beat pause-on-idle}\label{sec:fals}
+Before running the ledger we spent several months trying to find an optimization that would matter beyond pause-on-idle.
+We report every attempt that reached a pre-registered test, including the one whose harness was broken.
+Figure~\ref{fig:gates} and Table~\ref{tab:fals} summarise them.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_gates.pdf}
+\caption{Measured effect as a fraction of the pre-registered threshold. Nothing reaches the bar.}
+\label{fig:gates}
+\end{figure}
+
+\begin{table*}[t]
+\centering\small
+\caption{Pre-registered falsifications. ``Gate'' was committed before results were seen. All data files are in \texttt{data/}.}
+\label{tab:fals}
+\begin{tabularx}{\textwidth}{@{}lXXl@{}}
+\toprule
+Idea & Gate & Result & Verdict\\
+\midrule
+E0 Restore process memory & Process state live after a step must matter & Live process after a step $\le$0.24\% (OH), 0.05\% (SWE); file-diff restore reproduces next command 1{,}194/1{,}200~\cite{firststudy} & memory unneeded\\
+IC1 Commit-ancestry env.\ reuse & Material saving over shared git + warm package cache & \ICOneSaved\,s/task beyond the warm baseline (\ICOneBone\,s $\to$ \ICOneBtwo\,s), \ICOneTasks{} tasks & NO-GO\\
+C1 Cross-session browser page sharing & $\ge$30\% identical pages after interaction & \COneWarm{} identical when warm, \COneLate{} after one minute; \COneShared{} already shared via MAP\_PRIVATE & NO-GO\\
+C2 RL GPU-bubble filling with rollout snapshots & $\ge$+5\,pp idle reduction over async baseline & \CTwoDelta\,pp (idle \CTwoAsync{} async vs.\ \CTwoCtwo{}) & NO-GO\\
+IC3 VM-less light path & $\ge$50\% fewer VM activations and $\ge$30\% cost vs.\ $B^\star$ & proven coverage \ICThreeCov{} of \ICThreeCalls{} calls; activations $-$\ICThreeAct, cost $-$\ICThreeCost & NO-GO\\
+X1 Cross-agent work reuse & $\ge$30\% of steps covered by sibling runs and $\ge$50\% of exploration & \XOneMoneOH{} (OH), \XOneMoneSWE{} (SWE) of steps; exploration \XOneMthreeOH{}, \XOneMthreeSWE{} & NO-GO\\
+R3-1 Regression-test selection for RL reward & 0 reward mismatches and $\ge$30\% eval time saved on passing patches & \RTSPassing{} of \RTSPatches{} patches passed in our harness, so the gate could not be evaluated & inconclusive\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{E0: process memory (background).}
+Our earlier public study~\cite{firststudy} asked whether agent sandboxes need their memory preserved between steps. They almost never do: a process is still alive after a step in at most 0.24\% of OpenHands steps, and a file-only checkpoint (median 11\,KB) reproduces the next command in 1{,}194 of 1{,}200 restores. This is why pause-on-idle can drop memory and keep only files, and it motivated everything below.
+
+\paragraph{IC1: environment reuse along commit ancestry.}
+SWE-rebench has many tasks per repository at different commits, so we tested reusing the nearest ancestor's installed environment. Against a strong baseline (shared bare git with \texttt{--reference} plus a warm package cache), setup fell from \ICOneBzero\,s cold to \ICOneBone\,s; ancestry reuse saved a further \ICOneSaved\,s per task. The baseline already captures the saving; what remains is negligible next to minutes of generation.
+
+\paragraph{C1: browser page sharing.}
+For computer-use agents, we measured whether Chromium sessions share enough identical memory pages to deduplicate. They do when freshly warmed (\COneWarm), but identity falls to \COneLate{} within a minute of interaction, and the warm overlap is exactly the clean file-backed pages that Firecracker's private mappings already share.
+
+\paragraph{C2: filling RL GPU bubbles.}
+In synchronous agentic RL the trainer GPUs idle while rollouts run tools (\CTwoSync{} idle in our simulator). Asynchronous training with bounded staleness reduces this to \CTwoAsync; adding snapshot-based rollout scheduling on top made it worse on average (\CTwoCtwo, \CTwoDelta\,pp), because modern asynchronous systems~\cite{venusrl} already capture the gain.
+
+\paragraph{IC3: a VM-less light path.}\label{sec:ic3}
+About two thirds of tool calls look ``light'' (file views, edits, read-only shell). We built a fail-closed interpreter that answers such calls from a content-addressed copy of the workspace without waking the VM, handing off to the VM on anything it cannot prove. Shell commands were validated by differential testing against GNU coreutils (\ICThreeShellN{} exact matches, zero mismatches). The project went through six rounds.
+\begin{itemize}
+\item Round 4 reported 92.9\% coverage. Our adversarial audit re-derived it from raw artifacts and found the true figure was \ICThreeRfourAudited: the denominator had dropped call types. This is the methodological result we most want to emphasise: a single unaudited number would have carried the project.
+\item Round 6 measured editor emulation on \ICThreeEdOhN{} fresh OpenHands and \ICThreeEdSweN{} SWE-agent comparisons: \ICThreeEdOh{} and \ICThreeEdSwe{} exact match. Our pre-registered rule required zero mismatches before a call type counted as proven, so editor calls fell out and proven coverage dropped to \ICThreeCov{} (\ICThreeCovBash{} of shell calls).
+\item With a measured light-path cost of \ICThreeLightMs\,ms per call, VM activations fell \ICThreeAct{} and cost \ICThreeCost{} relative to $B^\star$, against gates of 50\% and 30\%.
+\end{itemize}
+Even with perfect editor fidelity, the ledger bounds IC3: the light path saves sandbox time, which after pause-on-idle is a few percent of run cost.
+
+\paragraph{X1: cross-agent work reuse.}
+If many independent agents attempt the same task, perhaps they repeat each other's discovery work, and a shared store could remove LLM calls (the expensive part). We counted steps whose normalised call had already appeared in an earlier run of the same task, restricted to read-only exploration and environment probes, over \XOneRuns{} runs per framework. Only \XOneMoneOH{} (OpenHands) and \XOneMoneSWE{} (SWE-agent) of steps were covered, an upper bound on removable calls. Agents spend only \XOneMtwoOH{} and \XOneMtwoSWE{} of steps exploring before their first edit, and reuse across different tasks of the same repository is \XOneMfourOH{} and \XOneMfourSWE{}.
+
+\paragraph{R3-1: regression-test selection for RL reward (inconclusive).}
+We tested whether tracing per-test read sets lets an RL reward function skip unaffected tests. On \RTSTasks{} tasks and \RTSPatches{} patches, reward agreement was perfect, but \RTSPassing{} patches passed under our harness, including gold patches. A harness in which gold patches fail is broken, so we report this as inconclusive rather than as evidence either way. An earlier run that reported a 69\% saving was an artifact of the same defect (every evaluation exited early).
+
+\section{When will infrastructure matter?}\label{sec:predict}
+Figure~\ref{fig:curve} varies the blended LLM price with the per-run token counts held fixed.
+For always-on sandboxes at E2B rates, infrastructure reaches 30\% of cost when blended tokens cost about \$\BreakevenOH{} (OpenHands) to \$\BreakevenSWE{} (SWE-agent) per million, roughly 40--150$\times$ below current frontier list prices and within reach of cached small models.
+With pause-on-idle the crossing moves more than another order of magnitude lower.
+Our prediction is therefore conditional but specific: as tokens get cheaper, sandbox bills will become a visible fraction of agent cost, and almost all of that fraction will be idle residency, not tool execution.
+Systems that schedule sandboxes around model think time will capture it; systems that make tool execution faster will not.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_price_curve.pdf}
+\caption{Infrastructure share of cost as the LLM price falls, per-run tokens fixed. Black: always-on; red: pause-on-idle.}
+\label{fig:curve}
+\end{figure}
+
+\section{Threats to validity}
+\begin{itemize}
+\item \textbf{No per-step timestamps.} Neither corpus records them, so tool time is anchored to direct measurements on real runs (1--6\,s per run~\cite{firststudy}) and model latency to an assumed 60\,tok/s. Faster generation shortens idle time and lowers the always-on infrastructure share further; heavy test suites raise tool time.
+\item \textbf{Proxy tokenizer.} We count tokens with \texttt{cl100k\_base}, not each model's own tokenizer, and assume the full context is re-sent each step.
+\item \textbf{Scope.} The ledger covers single-agent coding runs. Agentic RL (GPU idle on tool waits~\cite{tvcache,sandman}) and computer-use agents holding multi-GB desktops~\cite{osgym,tclone} have different economics, and our C1 and C2 results only partly address them.
+\item \textbf{Prices are dated.} All list prices are from December 2026 and are recorded with citations in \texttt{bench/cost\_ledger/prices.json}.
+\item \textbf{Sampling.} The OpenHands sample for X1 had fewer sibling runs per task than the corpus median; the SWE-agent sample (median 16 siblings) still failed by half.
+\item \textbf{Authorship.} The study was run by a single author building a sandbox product, with AI agents executing most experiments. Pre-registration, held-out splits, and independent audit were our guard against motivated reasoning; all artifacts are public so the reader can check them.
+\end{itemize}
+
+\section{Related work}
+\paragraph{Sandbox systems.} Firecracker~\cite{firecracker} and snapshot restore~\cite{reap} underpin fast agent sandboxes. File-level checkpoints for agents appear in Crab~\cite{crab} and DeltaBox~\cite{deltabox}; multiplexing in TideSand~\cite{tidesand} and TenonAgent~\cite{tenon}; memory deduplication in AgentZip~\cite{agentzip} and earlier serverless work~\cite{medes}; speculative tool execution in SpecBox~\cite{specbox} and AOSpec~\cite{aospec}.
+\paragraph{Caching and reuse.} TVCache~\cite{tvcache} and BunshinRL~\cite{bunshin} cache tool outputs keyed on history for RL rollouts. Experience and workflow memory (ExpeL~\cite{expel}, AWM~\cite{awm}) reuse lessons across runs at the prompt level. Our X1 result bounds the trajectory-level version of this idea for coding agents.
+\paragraph{RL infrastructure.} VenusRL~\cite{venusrl}, Sandman~\cite{sandman}, and DSec~\cite{dsec} address GPU and sandbox utilisation in agentic RL, where infrastructure is a larger share of cost than in our setting.
+\paragraph{Cost accounting.} We are not aware of a published per-component cost ledger over public coding-agent trajectories that states the Amdahl ceiling for sandbox optimizations; if one exists we would welcome the pointer.
+
+\section{Conclusion}
+For coding agents the sandbox is a small part of cost and time at today's prices, and the part that grows as tokens get cheaper is idle residency, which pause-on-idle already removes.
+Seven attempts to find savings beyond that failed their own pre-registered tests.
+We think the useful lesson for systems researchers is to state the Amdahl ceiling before building, and the useful lesson for everyone is to audit headline numbers: ours dropped from 92.9\% to 56.14\% when we did.
+
+\paragraph{Artifacts.} Code, data summaries, pre-registrations, and the figure/number generator are at \url{https://github.com/arjunkshah12345-hash/agent-infra-bottleneck}. Every number in this paper is produced by \texttt{paper/gen\_numbers.py} and checked by \texttt{verify\_numbers.py}.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{amdahl} G.~M. Amdahl. Validity of the single processor approach to achieving large scale computing capabilities. AFIPS, 1967.
+\bibitem{firecracker} A.~Agache et al. Firecracker: Lightweight virtualization for serverless applications. NSDI, 2020.
+\bibitem{reap} D.~Ustiugov et al. Benchmarking, analysis, and optimization of serverless function snapshots (REAP). ASPLOS, 2021.
+\bibitem{medes} D.~Saxena et al. Memory deduplication for serverless computing with Medes. EuroSys, 2022.
+\bibitem{openhands} X.~Wang et al. OpenHands: An open platform for AI software developers as generalist agents. arXiv:2407.16741, 2024.
+\bibitem{sweagent} J.~Yang et al. SWE-agent: Agent-computer interfaces enable automated software engineering. arXiv:2405.15793, 2024.
+\bibitem{swerebench} I.~Badertdinov et al. SWE-rebench: An automated pipeline for task collection and decontaminated evaluation of software engineering agents. arXiv:2505.20411, 2025.
+\bibitem{expel} A.~Zhao et al. ExpeL: LLM agents are experiential learners. arXiv:2308.10144, 2023.
+\bibitem{awm} Z.~Wang et al. Agent workflow memory. arXiv:2409.07429, 2024.
+\bibitem{tvcache} TVCache. arXiv:2602.10986, 2026.
+\bibitem{bunshin} BunshinRL. arXiv:2611.10453, 2026.
+\bibitem{crab} Crab. arXiv:2604.28138, 2026.
+\bibitem{deltabox} DeltaBox. arXiv:2605.22781, 2026.
+\bibitem{tidesand} TideSand. arXiv:2611.31118, 2026.
+\bibitem{tenon} TenonAgent. arXiv:2611.00051, 2026.
+\bibitem{agentzip} AgentZip. arXiv:2609.11294, 2026.
+\bibitem{specbox} SpecBox. arXiv:2607.23933, 2026.
+\bibitem{aospec} AOSpec. arXiv:2608.00881, 2026.
+\bibitem{venusrl} VenusRL. arXiv:2610.03286, 2026.
+\bibitem{sandman} Sandman. arXiv:2610.39711, 2026.
+\bibitem{dsec} DSec. arXiv:2609.22978, 2026.
+\bibitem{tclone} TClone. arXiv:2605.17320, 2026.
+\bibitem{osgym} OSGym. arXiv:2511.11672, 2025.
+\bibitem{firststudy} A.~Shah. Agent sandboxes rarely need their memory. \url{https://github.com/arjunkshah12345-hash/agent-sandbox-memory}, 2026.
+\end{thebibliography}
+\end{document}

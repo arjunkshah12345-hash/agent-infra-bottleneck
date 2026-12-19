@@ -1,0 +1,18 @@
+{
+  "n_rows": 40,
+  "mean_B0_setup_s": 5.544,
+  "mean_B1_setup_s": 1.948,
+  "mean_B2_setup_s": 1.546,
+  "mean_B1_frac_of_B0": 0.385,
+  "mean_B2_saved_vs_B1_s": 0.208,
+  "mean_B2_frac_of_B1": 0.911,
+  "median_B1_frac_of_B0": 0.4348,
+  "tasks_ok": 40,
+  "tasks_fail": 0,
+  "b2_freeze_match": 31,
+  "b2_freeze_mismatch": 1,
+  "b2_tests_match": 32,
+  "b2_tests_mismatch": 0,
+  "b2_skipped_no_sibling": 8,
+  "elapsed_s": 595.2
+}

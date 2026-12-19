@@ -1,0 +1,27 @@
+seed=0: sync_idle=83.9%  async_idle=21.6%  c2_idle=22.9%  Δ(c2)=-1.29pp  tool_share~50%
+seed=1: sync_idle=84.1%  async_idle=14.8%  c2_idle=32.8%  Δ(c2)=-18.08pp  tool_share~49%
+seed=2: sync_idle=83.1%  async_idle=27.8%  c2_idle=34.1%  Δ(c2)=-6.33pp  tool_share~54%
+seed=3: sync_idle=83.3%  async_idle=22.7%  c2_idle=33.8%  Δ(c2)=-11.10pp  tool_share~50%
+seed=4: sync_idle=86.2%  async_idle=19.3%  c2_idle=29.8%  Δ(c2)=-10.49pp  tool_share~49%
+seed=5: sync_idle=80.5%  async_idle=27.5%  c2_idle=26.3%  Δ(c2)=+1.19pp  tool_share~48%
+seed=6: sync_idle=79.0%  async_idle=20.4%  c2_idle=22.2%  Δ(c2)=-1.78pp  tool_share~44%
+seed=7: sync_idle=84.8%  async_idle=39.5%  c2_idle=37.0%  Δ(c2)=+2.55pp  tool_share~47%
+
+=== SUMMARY (mean over seeds) ===
+(a) sync residual GPU idle:          83.1%
+(b) async+staleness residual idle:   24.2%
+(c) async+C2 residual idle:          29.9%
+incremental gain of (c) over (b):    -5.67 percentage points
+decision: NO-GO  [rule: (b)<10% idle OR (c)<+5pp → NO-GO]
+
+=== SENSITIVITY (slots × k × batch) ===
+slots   k batch  idle_b%  idle_c%     Δpp
+    4   1    64     42.2     39.6    2.63
+    4   2    64      6.0      5.9    0.17
+    4   4    64      0.0      0.0   -0.03
+    8   1    64     50.2     30.9   19.29
+    8   2    64      8.8     19.0  -10.22
+    8   4    64      1.9      0.1    1.83
+   16   1    64     71.1     59.4   11.68
+   16   2    64     37.2     30.1    7.02
+   16   4    64      4.3      1.2    3.08

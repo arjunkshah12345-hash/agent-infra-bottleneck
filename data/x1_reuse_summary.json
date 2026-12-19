@@ -1,0 +1,99 @@
+{
+  "experiment": "X1 cross-agent work reuse",
+  "seed": 0,
+  "max_runs": {
+    "oh": 8000,
+    "swe": 8000
+  },
+  "openhands": {
+    "n_runs": 8000,
+    "M1_run_weighted": 0.04308310673893477,
+    "M1_step_weighted": 0.03975587580599651,
+    "M2_run_weighted": 0.09762592569256343,
+    "M2_step_weighted": 0.09049107002894795,
+    "M3_run_weighted": 0.33775000269767586,
+    "M3_step_weighted": 0.3139392539554221,
+    "M4_run_weighted": 0.03716487890253209,
+    "M4_step_weighted": 0.035830659741454086,
+    "M1_token_weighted": 0.04656657558151828,
+    "counts": {
+      "m1": [
+        19021,
+        478445
+      ],
+      "m2": [
+        43295,
+        478445
+      ],
+      "m3": [
+        13592,
+        43295
+      ],
+      "m4": [
+        17143,
+        478445
+      ],
+      "m1_tok": [
+        889766,
+        19107396
+      ]
+    },
+    "ingest": {
+      "tasks": 4508,
+      "runs": 8000,
+      "median_runs_per_task": 1,
+      "mean_runs_per_task": 1.774622892635315,
+      "tasks_with_ge2_runs": 2226,
+      "frac_runs_in_ge2_tasks": 0.71475
+    }
+  },
+  "swe_agent": {
+    "n_runs": 8000,
+    "M1_run_weighted": 0.22435935500651574,
+    "M1_step_weighted": 0.15067827741318504,
+    "M2_run_weighted": 0.20901096173932238,
+    "M2_step_weighted": 0.13486614077608497,
+    "M3_run_weighted": 0.7026600047983524,
+    "M3_step_weighted": 0.5312898626847753,
+    "M4_run_weighted": 0.04904021649280158,
+    "M4_step_weighted": 0.04303937095525545,
+    "M1_token_weighted": 0.09824841264624926,
+    "counts": {
+      "m1": [
+        29779,
+        197633
+      ],
+      "m2": [
+        26654,
+        197633
+      ],
+      "m3": [
+        14161,
+        26654
+      ],
+      "m4": [
+        8506,
+        197633
+      ],
+      "m1_tok": [
+        2176457,
+        22152592
+      ]
+    },
+    "ingest": {
+      "tasks": 409,
+      "runs": 8000,
+      "median_runs_per_task": 16,
+      "mean_runs_per_task": 19.559902200489,
+      "tasks_with_ge2_runs": 408,
+      "frac_runs_in_ge2_tasks": 0.999875
+    }
+  },
+  "gate": {
+    "rule": "step-weighted M1 >= 30% in >=1 framework AND M3 >= 50%",
+    "openhands_pass": false,
+    "swe_agent_pass": false,
+    "verdict": "NO-GO"
+  },
+  "caveat": "Covered steps are an UPPER bound on removable LLM calls; an agent given shared knowledge might still re-check it."
+}

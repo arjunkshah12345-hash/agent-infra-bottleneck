@@ -1,0 +1,185 @@
+{
+  "prereg": "notes/08_EXPERIMENT_PREREGISTRATION.md#IC3-sim",
+  "light_frac_original_q1": 0.696507138630625,
+  "light_frac_measured_heldout_all_tools": 0.5614250171276097,
+  "light_frac_remapped": 0.5445981334692515,
+  "heldout_coverage_meta": {
+    "source": "./results/lightpath_coverage_r4/coverage_for_economics.json",
+    "coverage_all_tools": 0.5614250171276097,
+    "coverage_bash": 0.16378313723331314,
+    "eligible_all_tools": 233550,
+    "eligible_bash": null,
+    "all_tool_calls": 415995,
+    "bash_calls": 199813,
+    "platform": null,
+    "exact_match_rate": null,
+    "n_mismatches": null,
+    "compared": null
+  },
+  "n_runs": 7988,
+  "primary": {
+    "B1": {
+      "n": 7988,
+      "act_mean": 1.0,
+      "vm_s_mean": 75.7268919629444,
+      "cost_mean": 0.0006410574384781386,
+      "lat_p95_global_ms": 0.0,
+      "lat_p95_runmean_ms": 7.553204807210816,
+      "busy_frac_mean": 0.9987938581931124,
+      "sessions_per_host": 32.03864314693547
+    },
+    "B2": {
+      "n": 7988,
+      "act_mean": 1.0190285428142214,
+      "vm_s_mean": 71.9826912869304,
+      "cost_mean": 0.0006100460516062393,
+      "lat_p95_global_ms": 0.0,
+      "lat_p95_runmean_ms": 8.56018402603906,
+      "busy_frac_mean": 0.9335867729785607,
+      "sessions_per_host": 34.27640678531213
+    },
+    "B*": {
+      "n": 7988,
+      "act_mean": 42.73685528292439,
+      "vm_s_mean": 2.765847270906358,
+      "cost_mean": 0.00045041728570559497,
+      "lat_p95_global_ms": 55.0,
+      "lat_p95_runmean_ms": 55.00000000000001,
+      "busy_frac_mean": 0.032092637332029994,
+      "sessions_per_host": 997.1134397253934
+    },
+    "Bstar_ts": {
+      "n": 7988,
+      "act_mean": 42.73685528292439,
+      "vm_s_mean": 2.765847270906358,
+      "cost_mean": 0.00045041728570559497,
+      "lat_p95_global_ms": 55.0,
+      "lat_p95_runmean_ms": 55.00000000000001,
+      "busy_frac_mean": 0.032092637332029994,
+      "sessions_per_host": 997.1134397253934
+    },
+    "IC3": {
+      "n": 7988,
+      "act_mean": 19.46244366549825,
+      "vm_s_mean": 2.6494752128192287,
+      "cost_mean": 0.00021670340228346154,
+      "lat_p95_global_ms": 55.0,
+      "lat_p95_runmean_ms": 54.91573610415623,
+      "busy_frac_mean": 0.03107586470169887,
+      "sessions_per_host": 1029.738039702902
+    }
+  },
+  "comparisons": {
+    "IC3_vs_B*": {
+      "act_reduction": {
+        "mean": 0.5536730283014959,
+        "ci95": [
+          0.5524793056664861,
+          0.5547683311820152
+        ]
+      },
+      "vm_s_reduction": {
+        "mean": 0.19600726020004494,
+        "ci95": [
+          0.19320747833723165,
+          0.19876241799210148
+        ]
+      },
+      "cost_reduction": {
+        "mean": 0.5341024985059335,
+        "ci95": [
+          0.5326115694386373,
+          0.5355648929874958
+        ]
+      },
+      "lat_p95_delta_ms": {
+        "mean": -0.08426389584376569,
+        "ci95": [
+          -0.11942914371557341,
+          -0.0540748622934402
+        ]
+      },
+      "lat_p95_delta_global_ms": 0.0
+    },
+    "IC3_vs_B1": {
+      "act_reduction": {
+        "mean": -18.46244366549825,
+        "ci95": [
+          -18.88920881321983,
+          -18.054081121682525
+        ]
+      },
+      "vm_s_reduction": {
+        "mean": 0.968448335528314,
+        "ci95": [
+          0.9668043363844748,
+          0.969998205178064
+        ]
+      },
+      "cost_reduction": {
+        "mean": 0.645481137456625,
+        "ci95": [
+          0.6415404467499717,
+          0.6496069154834814
+        ]
+      },
+      "lat_p95_delta_ms": {
+        "mean": 47.36253129694542,
+        "ci95": [
+          47.050995242864296,
+          47.66129819729595
+        ]
+      },
+      "lat_p95_delta_global_ms": 55.0
+    },
+    "B*_vs_B1": {
+      "act_reduction": {
+        "mean": -41.73685528292439,
+        "ci95": [
+          -42.458312468703056,
+          -41.054707060590886
+        ]
+      },
+      "vm_s_reduction": {
+        "mean": 0.9667321233326582,
+        "ci95": [
+          0.965161700226537,
+          0.9683238388838045
+        ]
+      },
+      "cost_reduction": {
+        "mean": 0.2421045761146781,
+        "ci95": [
+          0.23333269270091647,
+          0.25041173606093325
+        ]
+      },
+      "lat_p95_delta_ms": {
+        "mean": 47.44679519278918,
+        "ci95": [
+          47.159677015523286,
+          47.731847771657485
+        ]
+      },
+      "lat_p95_delta_global_ms": 55.0
+    }
+  },
+  "gates": {
+    "act_reduction_ge_50": true,
+    "vm_or_cost_reduction_ge_30": true,
+    "lat_p95_increase_le_50ms": true
+  },
+  "verdict": "GO",
+  "vs_Bstar": {
+    "IC3_act_mean": 19.46244366549825,
+    "Bstar_act_mean": 42.73685528292439,
+    "IC3_vm_s_mean": 2.6494752128192287,
+    "Bstar_vm_s_mean": 2.765847270906358,
+    "IC3_cost_mean": 0.00021670340228346154,
+    "Bstar_cost_mean": 0.00045041728570559497,
+    "act_reduction": 0.5536730283014959,
+    "vm_s_reduction": 0.19600726020004494,
+    "cost_reduction": 0.5341024985059335,
+    "lat_p95_delta_ms": -0.08426389584376569
+  }
+}

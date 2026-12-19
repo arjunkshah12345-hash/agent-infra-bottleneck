@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+paper/*.aux
+paper/*.log
+site/paper.pdf

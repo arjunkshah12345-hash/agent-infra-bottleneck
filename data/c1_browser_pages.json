@@ -1,0 +1,333 @@
+{
+  "n_sessions": 4,
+  "samples": [
+    {
+      "t": 0.0,
+      "tick": 0,
+      "sessions": [
+        {
+          "idx": 0,
+          "url": "https://example.com/",
+          "root": 1791,
+          "n_pids": 1,
+          "rss_kb": 114272,
+          "shared_kb": 104520,
+          "private_kb": 9752,
+          "shared_frac": 0.9146597591711005,
+          "hash_n": 48
+        },
+        {
+          "idx": 1,
+          "url": "https://example.com/",
+          "root": 1846,
+          "n_pids": 1,
+          "rss_kb": 114256,
+          "shared_kb": 104624,
+          "private_kb": 9632,
+          "shared_frac": 0.9156980815011904,
+          "hash_n": 48
+        },
+        {
+          "idx": 2,
+          "url": "https://httpbin.org/html",
+          "root": 1807,
+          "n_pids": 6,
+          "rss_kb": 466804,
+          "shared_kb": 423272,
+          "private_kb": 43532,
+          "shared_frac": 0.9067445865930883,
+          "hash_n": 48
+        },
+        {
+          "idx": 3,
+          "url": "https://httpbin.org/html",
+          "root": 1942,
+          "n_pids": 6,
+          "rss_kb": 446704,
+          "shared_kb": 404588,
+          "private_kb": 42116,
+          "shared_frac": 0.9057183280203446,
+          "hash_n": 48
+        }
+      ],
+      "identical_frac": 0.5605405405405406,
+      "shared_frac_mean": 0.9107051888214309,
+      "rss_gap_frac": 1.199576895999776
+    },
+    {
+      "t": 15.4,
+      "tick": 1,
+      "sessions": [
+        {
+          "idx": 0,
+          "url": "https://example.com/",
+          "root": 1846,
+          "n_pids": 1,
+          "rss_kb": 116552,
+          "shared_kb": 105692,
+          "private_kb": 10860,
+          "shared_frac": 0.9068227057450752,
+          "hash_n": 48
+        },
+        {
+          "idx": 1,
+          "url": "https://example.com/",
+          "root": 1791,
+          "n_pids": 1,
+          "rss_kb": 116544,
+          "shared_kb": 105556,
+          "private_kb": 10988,
+          "shared_frac": 0.905718012081274,
+          "hash_n": 48
+        },
+        {
+          "idx": 2,
+          "url": "https://httpbin.org/html",
+          "root": 1807,
+          "n_pids": 6,
+          "rss_kb": 471196,
+          "shared_kb": 426128,
+          "private_kb": 45068,
+          "shared_frac": 0.9043540267744208,
+          "hash_n": 48
+        },
+        {
+          "idx": 3,
+          "url": "https://httpbin.org/html",
+          "root": 1942,
+          "n_pids": 6,
+          "rss_kb": 454824,
+          "shared_kb": 411024,
+          "private_kb": 43800,
+          "shared_frac": 0.9036990132446837,
+          "hash_n": 48
+        }
+      ],
+      "identical_frac": 0.5509572072072072,
+      "shared_frac_mean": 0.9051484394613634,
+      "rss_gap_frac": 1.1956076872375154
+    },
+    {
+      "t": 30.5,
+      "tick": 2,
+      "sessions": [
+        {
+          "idx": 0,
+          "url": "https://example.com/",
+          "root": 1791,
+          "n_pids": 1,
+          "rss_kb": 117848,
+          "shared_kb": 107864,
+          "private_kb": 9984,
+          "shared_frac": 0.9152807005634377,
+          "hash_n": 48
+        },
+        {
+          "idx": 1,
+          "url": "https://example.com/",
+          "root": 1846,
+          "n_pids": 1,
+          "rss_kb": 117672,
+          "shared_kb": 107884,
+          "private_kb": 9788,
+          "shared_frac": 0.9168196342375416,
+          "hash_n": 48
+        },
+        {
+          "idx": 2,
+          "url": "https://httpbin.org/html",
+          "root": 1807,
+          "n_pids": 6,
+          "rss_kb": 470268,
+          "shared_kb": 426260,
+          "private_kb": 44008,
+          "shared_frac": 0.9064193183461345,
+          "hash_n": 48
+        },
+        {
+          "idx": 3,
+          "url": "https://httpbin.org/html",
+          "root": 1942,
+          "n_pids": 6,
+          "rss_kb": 453120,
+          "shared_kb": 410656,
+          "private_kb": 42464,
+          "shared_frac": 0.9062853107344633,
+          "hash_n": 48
+        }
+      ],
+      "identical_frac": 0.557713963963964,
+      "shared_frac_mean": 0.9112012409703942,
+      "rss_gap_frac": 1.1870968187293556
+    },
+    {
+      "t": 45.8,
+      "tick": 3,
+      "sessions": [
+        {
+          "idx": 0,
+          "url": "https://example.com/",
+          "root": 1791,
+          "n_pids": 1,
+          "rss_kb": 121520,
+          "shared_kb": 110228,
+          "private_kb": 11292,
+          "shared_frac": 0.9070770243581303,
+          "hash_n": 48
+        },
+        {
+          "idx": 1,
+          "url": "https://example.com/",
+          "root": 1846,
+          "n_pids": 1,
+          "rss_kb": 121300,
+          "shared_kb": 110204,
+          "private_kb": 11096,
+          "shared_frac": 0.9085243198680957,
+          "hash_n": 48
+        },
+        {
+          "idx": 2,
+          "url": "https://httpbin.org/html",
+          "root": 1927,
+          "n_pids": 1,
+          "rss_kb": 112084,
+          "shared_kb": 101184,
+          "private_kb": 10900,
+          "shared_frac": 0.9027515077977232,
+          "hash_n": 48
+        },
+        {
+          "idx": 3,
+          "url": "https://httpbin.org/html",
+          "root": 1988,
+          "n_pids": 1,
+          "rss_kb": 111272,
+          "shared_kb": 100196,
+          "private_kb": 11076,
+          "shared_frac": 0.9004601337263642,
+          "hash_n": 48
+        }
+      ],
+      "identical_frac": 0.15540540540540543,
+      "shared_frac_mean": 0.9047032464375784,
+      "rss_gap_frac": 0.08350494233937397
+    },
+    {
+      "t": 60.9,
+      "tick": 4,
+      "sessions": [
+        {
+          "idx": 0,
+          "url": "https://example.com/",
+          "root": 1791,
+          "n_pids": 1,
+          "rss_kb": 118968,
+          "shared_kb": 107924,
+          "private_kb": 11044,
+          "shared_frac": 0.907168314168516,
+          "hash_n": 48
+        },
+        {
+          "idx": 1,
+          "url": "https://example.com/",
+          "root": 1846,
+          "n_pids": 1,
+          "rss_kb": 118624,
+          "shared_kb": 107948,
+          "private_kb": 10676,
+          "shared_frac": 0.9100013487995684,
+          "hash_n": 48
+        },
+        {
+          "idx": 2,
+          "url": "https://httpbin.org/html",
+          "root": 1927,
+          "n_pids": 1,
+          "rss_kb": 109356,
+          "shared_kb": 98368,
+          "private_kb": 10988,
+          "shared_frac": 0.8995208310472219,
+          "hash_n": 48
+        },
+        {
+          "idx": 3,
+          "url": "https://httpbin.org/html",
+          "root": 1807,
+          "n_pids": 6,
+          "rss_kb": 470432,
+          "shared_kb": 426388,
+          "private_kb": 44044,
+          "shared_frac": 0.9063754166383239,
+          "hash_n": 48
+        }
+      ],
+      "identical_frac": 0.5743243243243243,
+      "shared_frac_mean": 0.9057664776634076,
+      "rss_gap_frac": 0.8372996647825981
+    },
+    {
+      "t": 76.2,
+      "tick": 5,
+      "sessions": [
+        {
+          "idx": 0,
+          "url": "https://example.com/",
+          "root": 1846,
+          "n_pids": 1,
+          "rss_kb": 120868,
+          "shared_kb": 110284,
+          "private_kb": 10584,
+          "shared_frac": 0.912433398418109,
+          "hash_n": 48
+        },
+        {
+          "idx": 1,
+          "url": "https://example.com/",
+          "root": 1791,
+          "n_pids": 1,
+          "rss_kb": 120844,
+          "shared_kb": 110228,
+          "private_kb": 10616,
+          "shared_frac": 0.9121512032041309,
+          "hash_n": 48
+        },
+        {
+          "idx": 2,
+          "url": "https://httpbin.org/html",
+          "root": 1927,
+          "n_pids": 1,
+          "rss_kb": 112232,
+          "shared_kb": 101420,
+          "private_kb": 10812,
+          "shared_frac": 0.9036638391902487,
+          "hash_n": 48
+        },
+        {
+          "idx": 3,
+          "url": "https://httpbin.org/html",
+          "root": 1988,
+          "n_pids": 1,
+          "rss_kb": 111156,
+          "shared_kb": 100276,
+          "private_kb": 10880,
+          "shared_frac": 0.9021195437043434,
+          "hash_n": 48
+        }
+      ],
+      "identical_frac": 0.16216216216216217,
+      "shared_frac_mean": 0.907591996129208,
+      "rss_gap_frac": 0.07879595785852504
+    }
+  ],
+  "notes": [],
+  "chrome_pids_n": 25,
+  "warm_identical_frac": 0.5605405405405406,
+  "late_identical_frac": 0.16216216216216217,
+  "warm_shared_frac": 0.9107051888214309,
+  "late_shared_frac": 0.907591996129208,
+  "warm_rss_gap_frac": 1.199576895999776,
+  "late_rss_gap_frac": 0.07879595785852504,
+  "map_private_note": "Firecracker MAP_PRIVATE already CoW-shares clean warm-image pages (Jasmine); zygote shares file-backed browser pages; Morph Infinibranch forks whole VM.",
+  "verdict": "CHECK_MAP_PRIVATE"
+}

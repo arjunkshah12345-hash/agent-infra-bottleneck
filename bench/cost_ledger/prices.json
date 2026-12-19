@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "checked_date": "2026-12-17",
+    "currency": "USD",
+    "notes": "All rates are public list prices as of Dec 2026 or measured internal baselines from notes/FACTS.md and 15_FINAL_VERDICT.md."
+  },
+  "llm_schedules": {
+    "frontier_sonnet_nocache": {
+      "label": "Frontier Sonnet-class ($3/$15, no cache)",
+      "input_per_mtok": 3.0,
+      "output_per_mtok": 15.0,
+      "prompt_caching": false,
+      "cache_read_mult": 1.0,
+      "cache_write_mult": 1.0,
+      "citation_url": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+    },
+    "frontier_sonnet_cached": {
+      "label": "Frontier Sonnet-class ($3/$15, 0.1x cache)",
+      "input_per_mtok": 3.0,
+      "output_per_mtok": 15.0,
+      "prompt_caching": true,
+      "cache_read_mult": 0.1,
+      "cache_write_mult": 1.25,
+      "citation_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    "cheap_025_125_nocache": {
+      "label": "Cheap model ($0.25/$1.25, no cache)",
+      "input_per_mtok": 0.25,
+      "output_per_mtok": 1.25,
+      "prompt_caching": false,
+      "cache_read_mult": 1.0,
+      "cache_write_mult": 1.0,
+      "citation_url": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+    },
+    "cheap_025_125_cached": {
+      "label": "Cheap model ($0.25/$1.25, 0.1x cache)",
+      "input_per_mtok": 0.25,
+      "output_per_mtok": 1.25,
+      "prompt_caching": true,
+      "cache_read_mult": 0.1,
+      "cache_write_mult": 1.25,
+      "citation_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+  },
+  "sandbox_schedules": {
+    "e2b_2vcpu_4gib": {
+      "label": "E2B (2 vCPU, 4 GiB, always-on)",
+      "vcpu": 2,
+      "gib": 4.0,
+      "usd_per_vcpu_s": 0.000014,
+      "usd_per_gib_s": 0.0000045,
+      "usd_per_s": 0.000046,
+      "pause_on_idle": false,
+      "setup_s": 7.8,
+      "resume_cost_usd": 0.0,
+      "paused_storage_usd_per_s": 0.0,
+      "citation_url": "https://docs.e2b.dev/faq/calculate-sandbox-price"
+    },
+    "modal_2vcpu_4gib": {
+      "label": "Modal Sandbox (1 core/2 vCPU, 4 GiB, always-on)",
+      "vcpu": 2,
+      "gib": 4.0,
+      "usd_per_vcpu_s": 0.00001971,
+      "usd_per_gib_s": 0.00000667,
+      "usd_per_s": 0.0000661,
+      "pause_on_idle": false,
+      "setup_s": 7.8,
+      "resume_cost_usd": 0.0,
+      "paused_storage_usd_per_s": 0.0,
+      "citation_url": "https://modal.com/pricing"
+    },
+    "jasmine_pause_on_idle": {
+      "label": "Jasmine on-demand ($0.03/h, pause-on-idle)",
+      "vcpu": 4,
+      "gib": 8.0,
+      "usd_per_vcpu_s": null,
+      "usd_per_gib_s": null,
+      "usd_per_s": 0.000008333333333333334,
+      "pause_on_idle": true,
+      "setup_s": 1.95,
+      "resume_cost_usd": 0.00001,
+      "paused_storage_usd_per_s": 1.2777777777777778e-10,
+      "citation_url": "internal:bench/ic3_sim/ic3_sim.py (P_VM_PER_S=0.03/3600, B1 setup=1.95s, P_CPU_RESUME=1e-5)"
+    }
+  },
+  "latency_assumptions": {
+    "output_tok_per_s": 60.0,
+    "ttft_s": 1.0,
+    "tool_exec_min_s": 1.0,
+    "tool_exec_max_s": 6.0,
+    "tool_exec_s_per_call": 0.15,
+    "tool_exec_source": "notes/FACTS.md E3 measured 460 s over 72 runs (1-6 s/run)"
+  }
+}

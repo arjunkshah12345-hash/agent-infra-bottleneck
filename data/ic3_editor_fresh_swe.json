@@ -1,0 +1,158 @@
+{
+  "slice": "fresh",
+  "eval_rule": "sha1(instance_id) odd",
+  "slice_rule": "debug=sha1[-2] even; fresh=sha1[-2] odd (within EVAL)",
+  "target_per_fw": 10000,
+  "frameworks": {
+    "swe-agent": {
+      "compared": 10003,
+      "match": 9853,
+      "mismatch": 150,
+      "exact_match_rate": 0.9850044986504048,
+      "by_category": {
+        "swe_open": {
+          "match": 4978,
+          "mismatch": 102,
+          "compared": 5080,
+          "exact_match_rate": 0.9799212598425197
+        },
+        "swe_create": {
+          "match": 2961,
+          "mismatch": 21,
+          "compared": 2982,
+          "exact_match_rate": 0.9929577464788732
+        },
+        "swe_goto": {
+          "match": 1914,
+          "mismatch": 27,
+          "compared": 1941,
+          "exact_match_rate": 0.9860896445131375
+        }
+      }
+    }
+  },
+  "mismatch_examples": {
+    "swe-agent": [
+      {
+        "category": "swe_create",
+        "detail": "len_got=54 len_obs=20"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=4242 len_obs=20"
+      },
+      {
+        "category": "swe_create",
+        "detail": "len_got=51 len_obs=50"
+      },
+      {
+        "category": "swe_create",
+        "detail": "len_got=51 len_obs=50"
+      },
+      {
+        "category": "swe_goto",
+        "detail": "len_got=4992 len_obs=20"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=27 len_obs=151"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=40 len_obs=178"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=456 len_obs=347"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=2943 len_obs=20"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=52 len_obs=202"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=52 len_obs=202"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=50 len_obs=199"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=30 len_obs=159"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=47 len_obs=192"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=47 len_obs=192"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=47 len_obs=192"
+      },
+      {
+        "category": "swe_create",
+        "detail": "len_got=50 len_obs=110"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=37 len_obs=172"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=37 len_obs=172"
+      },
+      {
+        "category": "swe_goto",
+        "detail": "len_got=42 len_obs=3634"
+      },
+      {
+        "category": "swe_goto",
+        "detail": "len_got=42 len_obs=4124"
+      },
+      {
+        "category": "swe_create",
+        "detail": "len_got=53 len_obs=52"
+      },
+      {
+        "category": "swe_create",
+        "detail": "len_got=53 len_obs=52"
+      },
+      {
+        "category": "swe_create",
+        "detail": "len_got=49 len_obs=48"
+      },
+      {
+        "category": "swe_create",
+        "detail": "len_got=49 len_obs=48"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=30 len_obs=158"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=30 len_obs=158"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=30 len_obs=158"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=30 len_obs=158"
+      },
+      {
+        "category": "swe_open",
+        "detail": "len_got=30 len_obs=158"
+      }
+    ]
+  }
+}

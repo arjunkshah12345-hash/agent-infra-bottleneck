@@ -1,0 +1,128 @@
+{
+  "host": {
+    "platform": "darwin",
+    "rss_max_mb_process": 26.078125,
+    "cas_files_seeded": 81
+  },
+  "per_call_type": {
+    "oh_view": {
+      "n": 200,
+      "lat_ms_mean": 0.8949604449981052,
+      "lat_ms_p50": 0.6356249996315455,
+      "lat_ms_p95": 1.9241249997321574,
+      "lat_ms_p99": 3.5029999999096617,
+      "cpu_s_total": 0.11615999999999999,
+      "cpu_ms_per_call": 0.5807999999999999,
+      "tracemalloc_peak_mb": 0.03490161895751953,
+      "rss_max_mb": 26.0625
+    },
+    "oh_view_range": {
+      "n": 200,
+      "lat_ms_mean": 0.5067475399869181,
+      "lat_ms_p50": 0.4631659999176918,
+      "lat_ms_p95": 1.06779199995799,
+      "lat_ms_p99": 1.2646669997593563,
+      "cpu_s_total": 0.08957799999999999,
+      "cpu_ms_per_call": 0.44788999999999995,
+      "tracemalloc_peak_mb": 0.026037216186523438,
+      "rss_max_mb": 26.078125
+    },
+    "oh_create": {
+      "n": 200,
+      "lat_ms_mean": 0.11549644001206616,
+      "lat_ms_p50": 0.06050000001778244,
+      "lat_ms_p95": 0.11962500002482557,
+      "lat_ms_p99": 1.2418749997777923,
+      "cpu_s_total": 0.012510000000000021,
+      "cpu_ms_per_call": 0.0625500000000001,
+      "tracemalloc_peak_mb": 0.004878044128417969,
+      "rss_max_mb": 26.078125
+    },
+    "bash_cat": {
+      "n": 200,
+      "lat_ms_mean": 0.3693878850026522,
+      "lat_ms_p50": 0.28854099991804105,
+      "lat_ms_p95": 0.7562089999737509,
+      "lat_ms_p99": 1.5694170001552266,
+      "cpu_s_total": 0.06035800000000002,
+      "cpu_ms_per_call": 0.3017900000000001,
+      "tracemalloc_peak_mb": 0.01300048828125,
+      "rss_max_mb": 26.078125
+    },
+    "bash_grep": {
+      "n": 200,
+      "lat_ms_mean": 3.0893593899827465,
+      "lat_ms_p50": 2.712083000005805,
+      "lat_ms_p95": 5.753749999712454,
+      "lat_ms_p99": 9.109790999900724,
+      "cpu_s_total": 0.48992900000000006,
+      "cpu_ms_per_call": 2.4496450000000003,
+      "tracemalloc_peak_mb": 0.02430438995361328,
+      "rss_max_mb": 26.078125
+    },
+    "bash_cd_ls": {
+      "n": 200,
+      "lat_ms_mean": 1.808237920006377,
+      "lat_ms_p50": 1.6622499997538398,
+      "lat_ms_p95": 3.2308750000993314,
+      "lat_ms_p99": 4.203209000024799,
+      "cpu_s_total": 0.28797499999999987,
+      "cpu_ms_per_call": 1.4398749999999993,
+      "tracemalloc_peak_mb": 0.02505207061767578,
+      "rss_max_mb": 26.078125
+    },
+    "swe_open": {
+      "n": 200,
+      "lat_ms_mean": 1.0408956249989387,
+      "lat_ms_p50": 1.0118330001205322,
+      "lat_ms_p95": 1.5648749999854772,
+      "lat_ms_p99": 2.591292000033718,
+      "cpu_s_total": 0.18689900000000015,
+      "cpu_ms_per_call": 0.9344950000000007,
+      "tracemalloc_peak_mb": 0.03907966613769531,
+      "rss_max_mb": 26.078125
+    },
+    "swe_goto": {
+      "n": 200,
+      "lat_ms_mean": 1.1576216250023208,
+      "lat_ms_p50": 0.935083000058512,
+      "lat_ms_p95": 2.1958749998702842,
+      "lat_ms_p99": 5.00049999982366,
+      "cpu_s_total": 0.1742140000000001,
+      "cpu_ms_per_call": 0.8710700000000005,
+      "tracemalloc_peak_mb": 0.030849456787109375,
+      "rss_max_mb": 26.078125
+    }
+  },
+  "mix_weights": {
+    "oh_view": 0.35,
+    "swe_open": 0.25,
+    "swe_goto": 0.1,
+    "oh_create": 0.05,
+    "bash_cat": 0.1,
+    "bash_grep": 0.1,
+    "bash_cd_ls": 0.05
+  },
+  "primary": {
+    "light_lat_ms_mean": 1.1312836699987656,
+    "light_lat_ms_p95_mix": 2.102770899864481,
+    "light_cpu_ms_mean": 0.8742755000000002,
+    "P_light_usd_per_call": 1.7817286e-07,
+    "P_host_cpu_per_s": 0.00019999999999999998,
+    "P_store_per_GB": 0.0004,
+    "components_usd": {
+      "cpu": 1.748551e-07,
+      "store_get": 3.2768000000000005e-09,
+      "tip_sync": 4.0960000000000006e-11
+    },
+    "note": "Replaces prereg P_light=$0 + 2ms. Latency is measured host interpreter+CAS; $ is host-CPU amortization + object-store GET + tip sync on mutating creates."
+  },
+  "sensitivity": {
+    "p_light_x0.1": 1.7817286000000002e-08,
+    "p_light_x1": 1.7817286e-07,
+    "p_light_x10": 1.7817286000000002e-06,
+    "lat_measured_ms": 1.1312836699987656,
+    "lat_p95_mix_ms": 2.102770899864481,
+    "lat_prereg_placeholder_ms": 2.0
+  }
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the Money Goes in Coding Agents</title>
+<meta name="description" content="A cost ledger over 16,000 public coding-agent runs and seven pre-registered falsifications of sandbox optimizations.">
+<style>
+  :root { --ink:#111; --muted:#555; --rule:#ddd; --accent:#a8241a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:"Times New Roman", Times, serif; font-size:19px; line-height:1.55; }
+  main { max-width:760px; margin:0 auto; padding:64px 24px 96px; }
+  h1 { font-size:34px; line-height:1.2; font-weight:normal; margin:0 0 12px; }
+  h2 { font-size:22px; font-weight:bold; margin:48px 0 12px; }
+  .byline { color:var(--muted); margin:0 0 28px; }
+  .links a { color:var(--ink); margin-right:18px; }
+  .abstract { border-top:1px solid var(--ink); border-bottom:1px solid var(--rule); padding:18px 0; margin:28px 0; }
+  .abstract b { font-variant:small-caps; letter-spacing:.04em; }
+  figure { margin:32px 0; }
+  figure img { width:100%; max-height:480px; object-fit:contain; height:auto; display:block; }
+  figcaption { font-size:16px; color:var(--muted); margin-top:8px; }
+  figcaption b { color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:16px; margin:18px 0; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px 7px 0; border-bottom:1px solid var(--rule); }
+  thead th { border-top:1.5px solid var(--ink); border-bottom:1px solid var(--ink); }
+  tbody tr:last-child td { border-bottom:1.5px solid var(--ink); }
+  td.v { white-space:nowrap; }
+  .no { color:var(--accent); font-variant:small-caps; }
+  .key { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin:28px 0; }
+  .key > div { border-top:1px solid var(--ink); padding-top:8px; }
+  .key .n { font-size:34px; }
+  .key .l { font-size:15px; color:var(--muted); }
+  pre { background:#f6f6f6; padding:14px; font-size:13px; overflow-x:auto; font-family: ui-monospace, Menlo, monospace; }
+  footer { margin-top:64px; font-size:15px; color:var(--muted); border-top:1px solid var(--rule); padding-top:16px; }
+  @media (max-width:600px) { body{font-size:17px;} h1{font-size:27px;} .key{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<main>
+<h1>Where the Money Goes in Coding Agents</h1>
+<p class="byline">A cost ledger and seven pre-registered falsifications of sandbox optimizations · Arjun Shah · December 2026</p>
+<p class="links"><a href="paper.pdf">Paper (PDF)</a><a href="https://github.com/arjunkshah12345-hash/agent-infra-bottleneck">Code and data</a><a href="#cite">Cite</a></p>
+
+<div class="abstract"><b>Abstract.</b>
+How much can a faster agent sandbox possibly save? We priced every component of {{RunsOH}} OpenHands and {{RunsSWE}} SWE-agent runs from public SWE-rebench trajectories: LLM input, LLM output, sandbox compute, environment setup, and idle sandbox time while the model thinks. By Amdahl's law, the infrastructure share of cost is the ceiling on what any sandbox optimization can save. At frontier prices it is {{InfraOHFrontierNoCacheEtwob}} (OpenHands) and {{InfraSWEFrontierNoCacheEtwob}} (SWE-agent), and the model takes {{LlmTimeOH}} and {{LlmTimeSWE}} of wall-clock time. With a cheap cached model it rises to {{InfraOHCheapCachedEtwob}} and {{InfraSWECheapCachedEtwob}}, but {{IdleFracInfraOH}} and {{IdleFracInfraSWE}} of that is idle residency, which pausing on idle cuts {{PauseCutOH}}× and {{PauseCutSWE}}×. Seven pre-registered attempts to save more than pause-on-idle failed their gates; one was inconclusive.
+</div>
+
+<div class="key">
+  <div><div class="n">{{InfraOHFrontierNoCacheEtwob}}</div><div class="l">of an OpenHands run's cost is the sandbox, at frontier LLM prices</div></div>
+  <div><div class="n">{{LlmTimeOH}}</div><div class="l">of wall-clock time is the model generating</div></div>
+  <div><div class="n">0 / 7</div><div class="l">tested ideas cleared their pre-registered bar (one inconclusive)</div></div>
+</div>
+
+<h2>1. The cost ledger</h2>
+<figure><img src="figures/fig1_cost_composition.svg" alt="Stacked bars of run cost composition under four LLM price schedules">
+<figcaption><b>Figure 1.</b> Composition of mean run cost (E2B always-on list prices). At frontier prices the sandbox is a sliver. With a cheap cached model it becomes visible, and almost all of it is idle time while the model thinks (red).</figcaption></figure>
+
+<table>
+<thead><tr><th>LLM schedule</th><th>OpenHands</th><th>SWE-agent</th></tr></thead>
+<tbody>
+<tr><td>Frontier $3 / $15 per M tokens</td><td class="v">{{InfraOHFrontierNoCacheEtwob}}</td><td class="v">{{InfraSWEFrontierNoCacheEtwob}}</td></tr>
+<tr><td>Frontier, prompt-cached</td><td class="v">{{InfraOHFrontierCachedEtwob}}</td><td class="v">{{InfraSWEFrontierCachedEtwob}}</td></tr>
+<tr><td>Cheap $0.25 / $1.25</td><td class="v">{{InfraOHCheapNoCacheEtwob}}</td><td class="v">{{InfraSWECheapNoCacheEtwob}}</td></tr>
+<tr><td>Cheap, prompt-cached</td><td class="v">{{InfraOHCheapCachedEtwob}}</td><td class="v">{{InfraSWECheapCachedEtwob}}</td></tr>
+</tbody></table>
+<p style="font-size:16px;color:#555">Infrastructure share of run cost, median over runs. This is the exact upper bound on savings from any sandbox optimization.</p>
+
+<figure><img src="figures/fig4_latency.svg" alt="Wall-clock split between LLM, tool execution and setup">
+<figcaption><b>Figure 2.</b> Wall-clock split for the median run.</figcaption></figure>
+
+<h2>2. Infrastructure cost is idle time</h2>
+<p>Keeping E2B's list rates but pausing the sandbox while the model thinks (at $10<sup>−5</sup> per resume) drops the infrastructure share in the cheap cached regime from {{MeanOHCheapCached}} to {{PauseOHCheapCached}} for OpenHands and from {{MeanSWECheapCached}} to {{PauseSWECheapCached}} for SWE-agent. That residual is the ceiling for every cleverer sandbox optimization.</p>
+<figure><img src="figures/fig2_price_curve.svg" alt="Infrastructure share of cost versus LLM token price">
+<figcaption><b>Figure 3.</b> Infrastructure share as LLM prices fall, per-run token counts fixed. Always-on sandboxes reach 30% of cost near ${{BreakevenOH}}–${{BreakevenSWE}} per million blended tokens; pause-on-idle moves that crossing more than an order of magnitude lower.</figcaption></figure>
+
+<h2>3. Seven attempts to beat pause-on-idle</h2>
+<figure><img src="figures/fig3_gates.svg" alt="Measured effect as a fraction of each pre-registered threshold">
+<figcaption><b>Figure 4.</b> Measured effect divided by the pre-registered threshold. Nothing reaches the bar.</figcaption></figure>
+<table>
+<thead><tr><th>Idea</th><th>Result</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Restore process memory between steps</td><td>a process is live after ≤0.24% of steps; file-only restore reproduces the next command 1,194/1,200</td><td>not needed</td></tr>
+<tr><td>Environment reuse along commit ancestry</td><td>{{ICOneSaved}} s/task beyond a warm-cache baseline</td><td class="no">no-go</td></tr>
+<tr><td>Cross-session browser page sharing</td><td>identical pages fall {{COneWarm}} → {{COneLate}} within a minute</td><td class="no">no-go</td></tr>
+<tr><td>RL GPU-bubble filling</td><td>{{CTwoDelta}} pp vs. an asynchronous baseline (gate +5 pp)</td><td class="no">no-go</td></tr>
+<tr><td>VM-less light path</td><td>proven coverage {{ICThreeCov}}; VM activations −{{ICThreeAct}}, cost −{{ICThreeCost}} (gates 50%, 30%)</td><td class="no">no-go</td></tr>
+<tr><td>Cross-agent work reuse</td><td>{{XOneMoneOH}} / {{XOneMoneSWE}} of steps repeat a sibling run (gate 30%)</td><td class="no">no-go</td></tr>
+<tr><td>Regression-test selection for RL reward</td><td>harness passed {{RTSPassing}} of {{RTSPatches}} patches, so the gate could not be evaluated</td><td>inconclusive</td></tr>
+</tbody></table>
+<p>One methodological result matters beyond these verdicts. The light path's round-4 report claimed 92.9% coverage. An adversarial re-derivation from raw artifacts found {{ICThreeRfourAudited}}. Every number on this page is generated from the released data and checked by <code>verify_numbers.py</code>.</p>
+
+<h2 id="cite">Cite</h2>
+<pre>@misc{shah2026wherethemoneygoes,
+  title  = {Where the Money Goes in Coding Agents: A Cost Ledger and Seven
+            Pre-registered Falsifications of Sandbox Optimizations},
+  author = {Shah, Arjun},
+  year   = {2026},
+  url    = {https://github.com/arjunkshah12345-hash/agent-infra-bottleneck}
+}</pre>
+
+<footer>Data: public nebius/SWE-rebench-openhands-trajectories and nebius/SWE-agent-trajectories. Prices are December 2026 list prices. See the paper for threats to validity. Companion study: <a href="https://arjunkshah12345-hash.github.io/agent-sandbox-memory/">Agent sandboxes rarely need their memory</a>.</footer>
+</main>
+</body>
+</html>

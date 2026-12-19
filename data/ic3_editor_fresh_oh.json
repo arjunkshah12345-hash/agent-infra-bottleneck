@@ -1,0 +1,152 @@
+{
+  "slice": "fresh",
+  "eval_rule": "sha1(instance_id) odd",
+  "slice_rule": "debug=sha1[-2] even; fresh=sha1[-2] odd (within EVAL)",
+  "target_per_fw": 10000,
+  "frameworks": {
+    "openhands": {
+      "compared": 10000,
+      "match": 9789,
+      "mismatch": 211,
+      "exact_match_rate": 0.9789,
+      "by_category": {
+        "oh_view": {
+          "match": 9748,
+          "mismatch": 211,
+          "compared": 9959,
+          "exact_match_rate": 0.97881313384878
+        },
+        "oh_create": {
+          "match": 41,
+          "mismatch": 0,
+          "compared": 41,
+          "exact_match_rate": 1.0
+        }
+      }
+    }
+  },
+  "mismatch_examples": {
+    "openhands": [
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=5886 len_obs=5770"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=6929 len_obs=6919"
+      },
+      {
+        "category": "oh_view",
+        "detail": "len_got=6929 len_obs=6919"
+      }
+    ]
+  }
+}

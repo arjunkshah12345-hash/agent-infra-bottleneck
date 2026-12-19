@@ -1,0 +1,130 @@
+{
+  "kernel": "jp-lightpath-coverage",
+  "round": 3,
+  "eval_rule": "sha1(instance_id) odd",
+  "min_runs_target": 5000,
+  "openhands": {
+    "framework": "openhands",
+    "n_runs": 5000,
+    "sandbox_calls": 297060,
+    "bash_calls": 162445,
+    "editor_calls": 134615,
+    "light_all_micro": 0.4779842456069481,
+    "light_bash_micro": 0.10910154206038968,
+    "light_editor_micro": 0.9231289232254949,
+    "light_all_per_run": {
+      "mean": 0.4705087657160142,
+      "ci95": [
+        0.4680673803584924,
+        0.47283989733825127
+      ],
+      "n": 5000
+    },
+    "light_bash_per_run": {
+      "mean": 0.10666029194139223,
+      "ci95": [
+        0.104615160597278,
+        0.10870807498650538
+      ],
+      "n": 5000
+    },
+    "light_editor_per_run": {
+      "mean": 0.9158459236603043,
+      "ci95": [
+        0.914357227898147,
+        0.9173261921178373
+      ],
+      "n": 5000
+    },
+    "coverage_all_tools": 0.4779842456069481,
+    "coverage_bash": 0.10910154206038968,
+    "coverage_editor": 0.9231289232254949
+  },
+  "swe_agent": {
+    "framework": "swe-agent",
+    "n_runs": 5000,
+    "sandbox_calls": 118935,
+    "bash_calls": 37368,
+    "editor_calls": 81567,
+    "light_all_micro": 0.03347206457308614,
+    "light_bash_micro": 0.10653500321130378,
+    "light_editor_micro": 0.0,
+    "light_all_per_run": {
+      "mean": 0.02566909674747869,
+      "ci95": [
+        0.023409082631872347,
+        0.02779964868396524
+      ],
+      "n": 5000
+    },
+    "light_bash_per_run": {
+      "mean": 0.08737376250292268,
+      "ci95": [
+        0.08076113647884947,
+        0.09426503145314505
+      ],
+      "n": 4325
+    },
+    "light_editor_per_run": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 4986
+    },
+    "coverage_all_tools": 0.03347206457308614,
+    "coverage_bash": 0.10653500321130378,
+    "coverage_editor": 0.0
+  },
+  "pooled": {
+    "framework": "pooled",
+    "n_runs": 10000,
+    "sandbox_calls": 415995,
+    "bash_calls": 199813,
+    "editor_calls": 216182,
+    "light_all_micro": 0.3508960444236109,
+    "light_bash_micro": 0.1086215611596843,
+    "light_editor_micro": 0.5748258411893682,
+    "light_all_per_run": {
+      "mean": 0.2480889312317465,
+      "ci95": [
+        0.24341875925254816,
+        0.252864646184402
+      ],
+      "n": 10000
+    },
+    "light_bash_per_run": {
+      "mean": 0.09771506515089563,
+      "ci95": [
+        0.09456358536675905,
+        0.10082484431792182
+      ],
+      "n": 9325
+    },
+    "light_editor_per_run": {
+      "mean": 0.45856495276402176,
+      "ci95": [
+        0.4498239388300444,
+        0.4681287726418788
+      ],
+      "n": 9986
+    },
+    "coverage_all_tools": 0.3508960444236109,
+    "coverage_bash": 0.1086215611596843,
+    "coverage_editor": 0.5748258411893682
+  },
+  "coverage_all_tools": 0.3508960444236109,
+  "coverage_bash": 0.1086215611596843,
+  "coverage_editor": 0.5748258411893682,
+  "eligible_all_tools": 145971,
+  "all_tool_calls": 415995,
+  "bash_calls": 199813,
+  "editor_calls": 216182,
+  "notes": {
+    "editor_oh_dir_view": "not counted as light (format unproven)",
+    "editor_swe": "not counted as light (format \u2260 OH-proven)",
+    "ls_long": "rejected fail-closed",
+    "bootstrap": "B=2000 over runs, 95% CI"
+  }
+}

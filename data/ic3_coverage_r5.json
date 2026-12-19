@@ -1,0 +1,138 @@
+{
+  "kernel": "jp-lightpath-coverage",
+  "round": 5,
+  "eval_rule": "sha1(instance_id) odd",
+  "min_runs_target": 5000,
+  "openhands": {
+    "framework": "openhands",
+    "n_runs": 5000,
+    "sandbox_calls": 297060,
+    "bash_calls": 162445,
+    "editor_calls": 134615,
+    "light_all_micro": 0.4314178953746718,
+    "light_bash_micro": 0.17800486318446243,
+    "light_editor_micro": 0.7372209634884671,
+    "light_all_per_run": {
+      "mean": 0.4285381427866073,
+      "ci95": [
+        0.42622550006603743,
+        0.43097430574372586
+      ],
+      "n": 5000
+    },
+    "light_bash_per_run": {
+      "mean": 0.17342360663880482,
+      "ci95": [
+        0.17089171255967908,
+        0.17615084496317324
+      ],
+      "n": 5000
+    },
+    "light_editor_per_run": {
+      "mean": 0.7452246829010626,
+      "ci95": [
+        0.742416226002077,
+        0.7480201848039175
+      ],
+      "n": 5000
+    },
+    "coverage_all_tools": 0.4314178953746718,
+    "coverage_bash": 0.17800486318446243,
+    "coverage_editor": 0.7372209634884671
+  },
+  "swe_agent": {
+    "framework": "swe-agent",
+    "n_runs": 5000,
+    "sandbox_calls": 118935,
+    "bash_calls": 37368,
+    "editor_calls": 81567,
+    "light_all_micro": 0.21694202715769118,
+    "light_bash_micro": 0.10195889531149646,
+    "light_editor_micro": 0.26961884095283634,
+    "light_all_per_run": {
+      "mean": 0.25788597484258596,
+      "ci95": [
+        0.2540391916124098,
+        0.2619152163861117
+      ],
+      "n": 5000
+    },
+    "light_bash_per_run": {
+      "mean": 0.08405351572749059,
+      "ci95": [
+        0.07748566910195069,
+        0.0905967512606171
+      ],
+      "n": 4325
+    },
+    "light_editor_per_run": {
+      "mean": 0.3262524498135344,
+      "ci95": [
+        0.32208331863417505,
+        0.3304202869363776
+      ],
+      "n": 4986
+    },
+    "coverage_all_tools": 0.21694202715769118,
+    "coverage_bash": 0.10195889531149646,
+    "coverage_editor": 0.26961884095283634
+  },
+  "pooled": {
+    "framework": "pooled",
+    "n_runs": 10000,
+    "sandbox_calls": 415995,
+    "bash_calls": 199813,
+    "editor_calls": 216182,
+    "light_all_micro": 0.3700981982956526,
+    "light_bash_micro": 0.16378313723331314,
+    "light_editor_micro": 0.5607913702343396,
+    "light_all_per_run": {
+      "mean": 0.34321205881459665,
+      "ci95": [
+        0.340504426275746,
+        0.3460966766265458
+      ],
+      "n": 10000
+    },
+    "light_bash_per_run": {
+      "mean": 0.13197313551908,
+      "ci95": [
+        0.12864869565979115,
+        0.135387112586373
+      ],
+      "n": 9325
+    },
+    "light_editor_per_run": {
+      "mean": 0.5360322580888841,
+      "ci95": [
+        0.5314586627067611,
+        0.5409242526936221
+      ],
+      "n": 9986
+    },
+    "coverage_all_tools": 0.3700981982956526,
+    "coverage_bash": 0.16378313723331314,
+    "coverage_editor": 0.5607913702343396
+  },
+  "coverage_all_tools": 0.3700981982956526,
+  "coverage_bash": 0.16378313723331314,
+  "coverage_editor": 0.5607913702343396,
+  "eligible_all_tools": 153959,
+  "all_tool_calls": 415995,
+  "bash_calls": 199813,
+  "editor_calls": 216182,
+  "notes": {
+    "r5_fail_closed": [
+      "oh_str_replace",
+      "oh_insert",
+      "oh_dir_view",
+      "swe_scroll_*",
+      "swe_search_*",
+      "swe_edit",
+      "swe_find_file"
+    ],
+    "admit_equals_runtime": "test_r5_admit_runtime 10k sample admitted-but-fallback=0",
+    "audited_denominator": 415995,
+    "bootstrap": "B=2000 over runs, 95% CI"
+  }
+}

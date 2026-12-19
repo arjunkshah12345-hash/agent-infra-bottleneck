@@ -1,0 +1,706 @@
+{
+  "determinism": {
+    "openhands/dev": {
+      "all": {
+        "calls": 2001179,
+        "correct_exact": 0.904601,
+        "correct_norm": 0.951013,
+        "differ_exact": 0.095399,
+        "differ_norm": 0.048987,
+        "hit_rate": 0.098172,
+        "hits": 196459
+      },
+      "file_r": {
+        "calls": 552594,
+        "correct_exact": 0.99814,
+        "correct_norm": 0.99814,
+        "differ_exact": 0.00186,
+        "differ_norm": 0.00186,
+        "hit_rate": 0.233513,
+        "hits": 129038
+      },
+      "file_w": {
+        "calls": 354571,
+        "correct_exact": 1.0,
+        "correct_norm": 1.0,
+        "differ_exact": 0.0,
+        "differ_norm": 0.0,
+        "hit_rate": 0.000581,
+        "hits": 206
+      },
+      "sh_mut": {
+        "calls": 637123,
+        "correct_exact": 0.566633,
+        "correct_norm": 0.810514,
+        "differ_exact": 0.433367,
+        "differ_norm": 0.189486,
+        "hit_rate": 0.053352,
+        "hits": 33992
+      },
+      "sh_ro": {
+        "calls": 456891,
+        "correct_exact": 0.886494,
+        "correct_norm": 0.911417,
+        "differ_exact": 0.113506,
+        "differ_norm": 0.088583,
+        "hit_rate": 0.072715,
+        "hits": 33223
+      }
+    },
+    "openhands/eval": {
+      "all": {
+        "calls": 2011551,
+        "correct_exact": 0.903718,
+        "correct_norm": 0.948971,
+        "differ_exact": 0.096282,
+        "differ_norm": 0.051029,
+        "hit_rate": 0.098267,
+        "hits": 197670
+      },
+      "file_r": {
+        "calls": 555013,
+        "correct_exact": 0.998167,
+        "correct_norm": 0.998167,
+        "differ_exact": 0.001833,
+        "differ_norm": 0.001833,
+        "hit_rate": 0.23202,
+        "hits": 128774
+      },
+      "file_w": {
+        "calls": 356846,
+        "correct_exact": 1.0,
+        "correct_norm": 1.0,
+        "differ_exact": 0.0,
+        "differ_norm": 0.0,
+        "hit_rate": 0.000586,
+        "hits": 209
+      },
+      "sh_mut": {
+        "calls": 645400,
+        "correct_exact": 0.577595,
+        "correct_norm": 0.809259,
+        "differ_exact": 0.422405,
+        "differ_norm": 0.190741,
+        "hit_rate": 0.054523,
+        "hits": 35189
+      },
+      "sh_ro": {
+        "calls": 454292,
+        "correct_exact": 0.88262,
+        "correct_norm": 0.906293,
+        "differ_exact": 0.11738,
+        "differ_norm": 0.093707,
+        "hit_rate": 0.073737,
+        "hits": 33498
+      }
+    },
+    "sweagent/dev": {
+      "all": {
+        "calls": 1022569,
+        "correct_exact": 0.830732,
+        "correct_norm": 0.835808,
+        "differ_exact": 0.169268,
+        "differ_norm": 0.164192,
+        "hit_rate": 0.154135,
+        "hits": 157614
+      },
+      "file_r": {
+        "calls": 365530,
+        "correct_exact": 0.782508,
+        "correct_norm": 0.782529,
+        "differ_exact": 0.217492,
+        "differ_norm": 0.217471,
+        "hit_rate": 0.26263,
+        "hits": 95999
+      },
+      "file_w": {
+        "calls": 343583,
+        "correct_exact": 0.988828,
+        "correct_norm": 0.988828,
+        "differ_exact": 0.011172,
+        "differ_norm": 0.011172,
+        "hit_rate": 0.100037,
+        "hits": 34371
+      },
+      "sh_mut": {
+        "calls": 235362,
+        "correct_exact": 0.820777,
+        "correct_norm": 0.873896,
+        "differ_exact": 0.179223,
+        "differ_norm": 0.126104,
+        "hit_rate": 0.057749,
+        "hits": 13592
+      },
+      "sh_ro": {
+        "calls": 78094,
+        "correct_exact": 0.781717,
+        "correct_norm": 0.787284,
+        "differ_exact": 0.218283,
+        "differ_norm": 0.212716,
+        "hit_rate": 0.174815,
+        "hits": 13652
+      }
+    },
+    "sweagent/eval": {
+      "all": {
+        "calls": 1010991,
+        "correct_exact": 0.852907,
+        "correct_norm": 0.855116,
+        "differ_exact": 0.147093,
+        "differ_norm": 0.144884,
+        "hit_rate": 0.148672,
+        "hits": 150306
+      },
+      "file_r": {
+        "calls": 349211,
+        "correct_exact": 0.806203,
+        "correct_norm": 0.806214,
+        "differ_exact": 0.193797,
+        "differ_norm": 0.193786,
+        "hit_rate": 0.250413,
+        "hits": 87447
+      },
+      "file_w": {
+        "calls": 352405,
+        "correct_exact": 0.989478,
+        "correct_norm": 0.989478,
+        "differ_exact": 0.010522,
+        "differ_norm": 0.010522,
+        "hit_rate": 0.104635,
+        "hits": 36874
+      },
+      "sh_mut": {
+        "calls": 230651,
+        "correct_exact": 0.859556,
+        "correct_norm": 0.885007,
+        "differ_exact": 0.140444,
+        "differ_norm": 0.114993,
+        "hit_rate": 0.056215,
+        "hits": 12966
+      },
+      "sh_ro": {
+        "calls": 78724,
+        "correct_exact": 0.773178,
+        "correct_norm": 0.773254,
+        "differ_exact": 0.226822,
+        "differ_norm": 0.226746,
+        "hit_rate": 0.165375,
+        "hits": 13019
+      }
+    }
+  },
+  "distributions": {
+    "openhands": {
+      "runs_per_task": {
+        "fit": null,
+        "reason": "q1.json exports only mean/p50/max for runs_per_instance; full multiplicity histogram absent"
+      },
+      "steps_per_run_lognormal": {
+        "accepted": false,
+        "caveat": "KS p-value ignores parameter estimation; exploratory only.",
+        "fit": null,
+        "ks": 0.12828,
+        "n": 67074,
+        "p_approx": 0.0,
+        "params": {
+          "mu": 4.051696,
+          "sigma": 0.306228
+        }
+      },
+      "steps_per_run_powerlaw": {
+        "accepted": false,
+        "caveat": "xmin=median (not Clauset); KS ignores estimation; exploratory only.",
+        "fit": null,
+        "ks": 0.338567,
+        "n_all": 67074,
+        "n_tail": 44263,
+        "p_approx": 0.0,
+        "params": {
+          "alpha": 5.540438,
+          "xmin": 55.0
+        }
+      }
+    },
+    "sweagent": {
+      "runs_per_task": {
+        "fit": null,
+        "reason": "q1.json exports only mean/p50/max for runs_per_instance; full multiplicity histogram absent"
+      },
+      "steps_per_run_lognormal": {
+        "accepted": false,
+        "caveat": "KS p-value ignores parameter estimation; exploratory only.",
+        "fit": null,
+        "ks": 0.186143,
+        "n": 80036,
+        "p_approx": 0.0,
+        "params": {
+          "mu": 2.841912,
+          "sigma": 0.8916
+        }
+      },
+      "steps_per_run_powerlaw": {
+        "accepted": false,
+        "caveat": "xmin=median (not Clauset); KS ignores estimation; exploratory only.",
+        "fit": null,
+        "ks": 0.42979,
+        "n_all": 80036,
+        "n_tail": 59692,
+        "p_approx": 0.0,
+        "params": {
+          "alpha": 2.80535,
+          "xmin": 15.0
+        }
+      }
+    }
+  },
+  "exploratory": [
+    "openhands EVAL: file_w hit_rate 0.06% \u22480 while file_r is 23.20% \u2014 edits almost never collide at a shared history key (only 209 hits / 356,846 calls).",
+    "openhands EVAL: sh_mut exact correctness 57.76% vs normalized 80.93% \u2014 large normalizer gap on mutating shell.",
+    "openhands EVAL full-corpus hit_rate 9.83% < 10% (pre-registered k=8 falsification threshold); scaling subset may still clear it.",
+    "openhands scaling: only 5 instances with \u226532 runs \u2014 bootstrap CIs are wide; treat the k-curve as fragile.",
+    "openhands scaling k=8: 95% CI [6.90%, 17.03%] straddles the 10% falsification threshold (point estimate 11.87%).",
+    "sweagent EVAL: correct_norm 85.51% < 90% pre-registered safety bar (H1 falsification criterion); memoization would be unsafe even when keys hit.",
+    "sweagent EVAL: file_r correct_norm 80.62% < 90% \u2014 view/read hits are surprisingly non-deterministic after normalization."
+  ],
+  "lede": "Across 147,110 public agent trajectories on 9,897 tasks (openhands + sweagent), history-keyed cross-run memoization was measured as an empirical characterization only (H1 abandoned as a contribution; see N1 / TVCache). openhands: 67,074 runs / 6,306 tasks, 94.4% of calls touch the sandbox, of which 68.0% are editor view/edit or read-only shell; sweagent: 80,036 runs / 3,591 tasks, 100.0% of calls touch the sandbox, of which 77.1% are editor view/edit or read-only shell. Held-out eval: openhands eval hit rate 9.8% (197,670/2,011,551), 94.9% correct under normalization / 90.4% exact; sweagent eval hit rate 14.9% (150,306/1,010,991), 85.5% correct under normalization / 85.3% exact. Scaling: openhands k=8 on 5 tasks with \u226532 runs: hit 11.9% (95% CI 6.9%\u201317.0%), correct_norm 95.2%; sweagent k=8 on 963 tasks with \u226532 runs: hit 14.4% (95% CI 13.9%\u201314.9%), correct_norm 91.7%. Determinism among hits: openhands: 9.6% of hits disagree exactly (5.1% after normalization); sweagent: 14.7% of hits disagree exactly (14.5% after normalization).",
+  "limitations": [
+    "Log-based only: uses recorded tool outputs; no live sandbox replay. Output equality is necessary but not sufficient for post-mutation state equivalence.",
+    "Model families / temperatures are those of the public Nebius trajectory dumps; shared prefixes may be inflated by low-temperature or repeated sampling of the same policy.",
+    "State key omits a live cwd token update on `cd` in the shipped q1.py (cwd stays \"\"); keys are therefore coarser than the pre-registered definition whenever agents change directories via read-only shell.",
+    "Normalizer choices (ANSI, dates, PIDs, /tmp paths, hex addresses, hashes, durations) were inspected on DEV only; residual non-determinism after normalization is an upper bound on true semantic disagreement.",
+    "SWE-agent action parsing is regex over fenced code blocks; mis-parses become classification / key noise.",
+    "Scaling curve restricted to instances with \u226532 runs and 10 random draws per k; bootstrap CIs are over those instances only.",
+    "H1-as-mechanism is anticipated (TVCache); numbers here are a larger-scale empirical estimate, not a novelty claim.",
+    "Distribution GOF uses binned steps_hist midpoints (top bin censored) and a non-optimized power-law xmin; runs-per-task full histogram is absent from q1.json."
+  ],
+  "memo": {
+    "openhands/dev": {
+      "all": {
+        "calls": 2001179,
+        "correct_exact": 0.9046009599967423,
+        "correct_norm": 0.9510126794903772,
+        "hit_rate": 0.09817162782539693,
+        "hits": 196459
+      },
+      "file_r": {
+        "calls": 552594,
+        "correct_exact": 0.9981400827663169,
+        "correct_norm": 0.9981400827663169,
+        "hit_rate": 0.2335132122317651,
+        "hits": 129038
+      },
+      "file_w": {
+        "calls": 354571,
+        "correct_exact": 1.0,
+        "correct_norm": 1.0,
+        "hit_rate": 0.0005809837803994123,
+        "hits": 206
+      },
+      "sh_mut": {
+        "calls": 637123,
+        "correct_exact": 0.5666333254883502,
+        "correct_norm": 0.8105142386443869,
+        "hit_rate": 0.053352335420319155,
+        "hits": 33992
+      },
+      "sh_ro": {
+        "calls": 456891,
+        "correct_exact": 0.8864942961201577,
+        "correct_norm": 0.9114167895734883,
+        "hit_rate": 0.07271537412643278,
+        "hits": 33223
+      }
+    },
+    "openhands/eval": {
+      "all": {
+        "calls": 2011551,
+        "correct_exact": 0.9037183184094704,
+        "correct_norm": 0.9489705063995548,
+        "hit_rate": 0.09826745630610409,
+        "hits": 197670
+      },
+      "file_r": {
+        "calls": 555013,
+        "correct_exact": 0.9981673319148275,
+        "correct_norm": 0.9981673319148275,
+        "hit_rate": 0.23201979052742908,
+        "hits": 128774
+      },
+      "file_w": {
+        "calls": 356846,
+        "correct_exact": 1.0,
+        "correct_norm": 1.0,
+        "hit_rate": 0.0005856868228871838,
+        "hits": 209
+      },
+      "sh_mut": {
+        "calls": 645400,
+        "correct_exact": 0.5775952712495382,
+        "correct_norm": 0.8092585751229078,
+        "hit_rate": 0.05452277657266811,
+        "hits": 35189
+      },
+      "sh_ro": {
+        "calls": 454292,
+        "correct_exact": 0.8826198579019643,
+        "correct_norm": 0.9062929130097319,
+        "hit_rate": 0.07373671559261444,
+        "hits": 33498
+      }
+    },
+    "sweagent/dev": {
+      "all": {
+        "calls": 1022569,
+        "correct_exact": 0.8307320415699113,
+        "correct_norm": 0.8358077328156128,
+        "hit_rate": 0.1541353199637384,
+        "hits": 157614
+      },
+      "file_r": {
+        "calls": 365530,
+        "correct_exact": 0.7825081511265742,
+        "correct_norm": 0.7825289846769237,
+        "hit_rate": 0.2626296063250622,
+        "hits": 95999
+      },
+      "file_w": {
+        "calls": 343583,
+        "correct_exact": 0.9888277908702103,
+        "correct_norm": 0.9888277908702103,
+        "hit_rate": 0.10003696341204309,
+        "hits": 34371
+      },
+      "sh_mut": {
+        "calls": 235362,
+        "correct_exact": 0.8207769276044732,
+        "correct_norm": 0.8738964096527368,
+        "hit_rate": 0.05774933931560745,
+        "hits": 13592
+      },
+      "sh_ro": {
+        "calls": 78094,
+        "correct_exact": 0.7817169645473191,
+        "correct_norm": 0.78728391444477,
+        "hit_rate": 0.17481496657873843,
+        "hits": 13652
+      }
+    },
+    "sweagent/eval": {
+      "all": {
+        "calls": 1010991,
+        "correct_exact": 0.8529067369233431,
+        "correct_norm": 0.8551155642489322,
+        "hit_rate": 0.14867194663453978,
+        "hits": 150306
+      },
+      "file_r": {
+        "calls": 349211,
+        "correct_exact": 0.8062026141548595,
+        "correct_norm": 0.8062140496529326,
+        "hit_rate": 0.2504130740440593,
+        "hits": 87447
+      },
+      "file_w": {
+        "calls": 352405,
+        "correct_exact": 0.9894776807506644,
+        "correct_norm": 0.9894776807506644,
+        "hit_rate": 0.10463529178076361,
+        "hits": 36874
+      },
+      "sh_mut": {
+        "calls": 230651,
+        "correct_exact": 0.8595557612216567,
+        "correct_norm": 0.8850069412309116,
+        "hit_rate": 0.056214800716233616,
+        "hits": 12966
+      },
+      "sh_ro": {
+        "calls": 78724,
+        "correct_exact": 0.7731776634150088,
+        "correct_norm": 0.7732544742299716,
+        "hit_rate": 0.16537523499822163,
+        "hits": 13019
+      }
+    }
+  },
+  "preregistration": "research/registry/H1_memoization.md",
+  "scaling": {
+    "openhands": {
+      "16": {
+        "ci95": [
+          0.08998093902778345,
+          0.21272895309597167
+        ],
+        "correct_norm": 0.9450721492213519,
+        "hit_rate": 0.1514180182528692
+      },
+      "2": {
+        "ci95": [
+          0.025522665882086855,
+          0.07638380750509788
+        ],
+        "correct_norm": 0.9579913419913421,
+        "hit_rate": 0.05054620534023023
+      },
+      "32": {
+        "ci95": [
+          0.10980353456137681,
+          0.24540827411149055
+        ],
+        "correct_norm": 0.9415438258463341,
+        "hit_rate": 0.17760590433643367
+      },
+      "4": {
+        "ci95": [
+          0.04949918110403613,
+          0.13335814997206621
+        ],
+        "correct_norm": 0.9436635055330501,
+        "hit_rate": 0.09142866553805117
+      },
+      "8": {
+        "ci95": [
+          0.06896594490083686,
+          0.17028689076493597
+        ],
+        "correct_norm": 0.9516291084321211,
+        "hit_rate": 0.11874030694980076
+      },
+      "n_instances": 5
+    },
+    "sweagent": {
+      "16": {
+        "ci95": [
+          0.1743106277186801,
+          0.1859746934765448
+        ],
+        "correct_norm": 0.9025038408831415,
+        "hit_rate": 0.1802112074067654
+      },
+      "2": {
+        "ci95": [
+          0.054179219067545685,
+          0.05906170379184699
+        ],
+        "correct_norm": 0.9480508462840842,
+        "hit_rate": 0.056512556486993486
+      },
+      "32": {
+        "ci95": [
+          0.2059893460617182,
+          0.22011272053360564
+        ],
+        "correct_norm": 0.8926057873406679,
+        "hit_rate": 0.21266884121853408
+      },
+      "4": {
+        "ci95": [
+          0.10000344905918723,
+          0.10799777908198184
+        ],
+        "correct_norm": 0.9330298471804153,
+        "hit_rate": 0.1042666614969364
+      },
+      "8": {
+        "ci95": [
+          0.1393598029680005,
+          0.14886380681067093
+        ],
+        "correct_norm": 0.9170193157860062,
+        "hit_rate": 0.14403392328066073
+      },
+      "n_instances": 963
+    }
+  },
+  "source": "results/q1.json",
+  "stats": {
+    "openhands": {
+      "calls": {
+        "file_r": 1107607,
+        "file_w": 711417,
+        "none": 236977,
+        "sh_mut": 1282523,
+        "sh_ro": 911183
+      },
+      "categories": {
+        "edit": 711417,
+        "fs": 56030,
+        "git": 12344,
+        "input": 8711,
+        "install": 23966,
+        "interrupt": 10,
+        "meta": 236977,
+        "other": 91210,
+        "python": 611930,
+        "ro": 911183,
+        "test": 478322,
+        "view": 1107607
+      },
+      "mut_frac": {
+        "p10": 0.36619718309859156,
+        "p50": 0.5,
+        "p90": 0.632183908045977
+      },
+      "n_instances": 6306,
+      "out_bytes": {
+        "file_r": 3008433949,
+        "file_w": 583149104,
+        "sh_mut": 6156894108,
+        "sh_ro": 946664846
+      },
+      "runs": 67074,
+      "runs_per_instance": {
+        "max": 34,
+        "mean": 10.636536631779258,
+        "p50": 10
+      },
+      "states_per_run": {
+        "p50": 29,
+        "p90": 46
+      },
+      "steps_hist": {
+        "0": 1,
+        "10": 19,
+        "20": 653,
+        "30": 7117,
+        "40": 15021,
+        "50": 14986,
+        "60": 10920,
+        "70": 6808,
+        "80": 4488,
+        "90": 7061
+      }
+    },
+    "sweagent": {
+      "calls": {
+        "file_r": 714741,
+        "file_w": 695988,
+        "none": 924,
+        "sh_mut": 466013,
+        "sh_ro": 156818
+      },
+      "categories": {
+        "edit": 695988,
+        "fs": 58287,
+        "git": 5649,
+        "install": 8185,
+        "meta": 924,
+        "other": 117012,
+        "python": 266667,
+        "ro": 156818,
+        "test": 10213,
+        "view": 714741
+      },
+      "mut_frac": {
+        "p10": 0.14285714285714285,
+        "p50": 0.5833333333333334,
+        "p90": 0.9074074074074074
+      },
+      "n_instances": 3591,
+      "out_bytes": {
+        "file_r": 1373988584,
+        "file_w": 1424737126,
+        "sh_mut": 271646292,
+        "sh_ro": 65280746
+      },
+      "runs": 80036,
+      "runs_per_instance": {
+        "max": 125,
+        "mean": 22.28794207741576,
+        "p50": 16
+      },
+      "states_per_run": {
+        "p50": 9,
+        "p90": 34
+      },
+      "steps_hist": {
+        "0": 20344,
+        "10": 25655,
+        "100": 392,
+        "110": 293,
+        "120": 216,
+        "130": 183,
+        "140": 165,
+        "150": 123,
+        "160": 99,
+        "170": 85,
+        "180": 74,
+        "190": 77,
+        "20": 11578,
+        "200": 69,
+        "210": 66,
+        "220": 48,
+        "230": 34,
+        "240": 41,
+        "250": 37,
+        "260": 34,
+        "270": 22,
+        "280": 25,
+        "290": 16,
+        "30": 9020,
+        "300": 72,
+        "40": 5489,
+        "50": 2626,
+        "60": 1355,
+        "70": 816,
+        "80": 550,
+        "90": 432
+      }
+    }
+  },
+  "status": "empirical_characterization_only",
+  "taxonomy_shares": {
+    "openhands": {
+      "by_kind_share_of_all": {
+        "file_r": 0.260631,
+        "file_w": 0.167404,
+        "none": 0.055763,
+        "sh_mut": 0.301791,
+        "sh_ro": 0.214411
+      },
+      "heavy_shell": {
+        "sh_mut": 1282523,
+        "share_of_all": 0.301791,
+        "share_of_sandbox": 0.319614
+      },
+      "light": {
+        "file_r": 1107607,
+        "file_w": 711417,
+        "n": 2730207,
+        "sh_ro": 911183,
+        "share_of_all": 0.642446,
+        "share_of_sandbox": 0.680386
+      },
+      "meta_calls": 236977,
+      "need_vm_share": 0.944237,
+      "sandbox_calls": 4012730,
+      "total_calls": 4249707
+    },
+    "sweagent": {
+      "by_kind_share_of_all": {
+        "file_r": 0.351313,
+        "file_w": 0.342096,
+        "none": 0.000454,
+        "sh_mut": 0.229057,
+        "sh_ro": 0.07708
+      },
+      "heavy_shell": {
+        "sh_mut": 466013,
+        "share_of_all": 0.229057,
+        "share_of_sandbox": 0.229161
+      },
+      "light": {
+        "file_r": 714741,
+        "file_w": 695988,
+        "n": 1567547,
+        "sh_ro": 156818,
+        "share_of_all": 0.770489,
+        "share_of_sandbox": 0.770839
+      },
+      "meta_calls": 924,
+      "need_vm_share": 0.999546,
+      "sandbox_calls": 2033560,
+      "total_calls": 2034484
+    }
+  }
+}
