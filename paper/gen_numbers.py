@@ -250,23 +250,23 @@ save(fig, "fig2_price_curve")
 
 # Fig 3: falsification gates (achieved / required)
 tests = [
-    ("IC3 light path: VM activations cut", float(M["ICThreeAct"].rstrip("\\%")) / 50),
-    ("IC3 light path: cost cut", float(M["ICThreeCost"].rstrip("\\%")) / 30),
-    ("X1 cross-agent reuse (SWE-agent)", x1["swe_agent"]["M1_step_weighted"] / 0.30),
-    ("X1 cross-agent reuse (OpenHands)", x1["openhands"]["M1_step_weighted"] / 0.30),
+    ("IC3 VM activations cut", float(M["ICThreeAct"].rstrip("\\%")) / 50),
+    ("IC3 cost cut", float(M["ICThreeCost"].rstrip("\\%")) / 30),
+    ("X1 reuse, SWE-agent", x1["swe_agent"]["M1_step_weighted"] / 0.30),
+    ("X1 reuse, OpenHands", x1["openhands"]["M1_step_weighted"] / 0.30),
     ("C1 browser page sharing", c1["late_identical_frac"] / 0.30),
-    ("C2 RL bubble filling (gain over async)", max(c2_delta, 0) / 5),
+    ("C2 RL bubble filling", max(c2_delta, 0) / 5),
 ]
-fig, ax = plt.subplots(figsize=(5.2, 2.5))
+fig, ax = plt.subplots(figsize=(3.4, 2.3))
 ys = range(len(tests))
 ax.barh(list(ys), [t[1] for t in tests], color=INK, height=0.55)
 for y, t in zip(ys, tests):
-    ax.text(max(t[1], 0) + 0.02, y, f"{t[1]:.2f}" if t[1] > 0 else f"none ({c2_delta:+.1f} pp)", va="center", fontsize=7)
+    ax.text(max(t[1], 0) + 0.02, y, f"{t[1]:.2f}" if t[1] > 0 else f"none ({c2_delta:+.1f} pp)", va="center", fontsize=7.5)
 ax.axvline(1.0, color="#c0392b", lw=1)
-ax.text(1.02, len(tests) - 0.6, "pre-registered bar", color="#c0392b", fontsize=7)
-ax.set_yticks(list(ys), [t[0] for t in tests], fontsize=7.5)
+ax.text(1.0, -0.75, "bar", color="#c0392b", fontsize=7.5, ha="center", va="bottom")
+ax.set_yticks(list(ys), [t[0] for t in tests], fontsize=8)
 ax.set_xlim(0, 1.3)
-ax.set_xlabel("measured effect / pre-registered threshold")
+ax.set_xlabel("effect / pre-registered threshold", fontsize=8)
 ax.invert_yaxis()
 save(fig, "fig3_gates")
 
